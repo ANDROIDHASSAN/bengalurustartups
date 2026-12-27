@@ -77,7 +77,7 @@ for f in sorted((D / "data" / "research").glob("enrich_out_*.jsonl")):
         if src: EN[str(e.get("company", "")).strip().lower()]["u"] = src[0]
 # tenants found on the web (registry addresses), pinned at their building's coordinates; r[9] = "w"
 R = D / "data" / "research"
-bpos = {b["building"]: (float(b["lat"]), float(b["lng"])) for f in R.glob("disc_in_*.json") for b in json.load(open(f))}
+bpos = {b["building"]: (float(b["lat"]), float(b["lng"])) for f in sorted(R.glob("disc_in_*.json")) for b in json.load(open(f))}
 have = {r[0].strip().lower() for r in rows}
 for f in sorted(R.glob("disc_out_*.jsonl")):
     for line in open(f):
