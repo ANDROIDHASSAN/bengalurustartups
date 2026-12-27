@@ -70,13 +70,17 @@ def q2(cap=300):
     print(f"spaces {sum(len(b['spaces']) for b in bs)} in {len(bs)} buildings; q2 queue: {len(todo)}")
 
 
+def cell(v):  # keep spreadsheet apps from running scraped text as a formula; map.py strips the quote
+    return "'" + v if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
+
+
 def to_csv():
     sp = spaces()
     with open(ROOT / "spaces.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["name", "snippet", "lat", "lng", "maps_url"])
         for s in sorted(sp, key=lambda s: s["name"]):
-            w.writerow([s["name"], s["snippet"], s["lat"], s["lng"], s["url"]])
+            w.writerow([cell(s["name"]), cell(s["snippet"]), s["lat"], s["lng"], s["url"]])
     space_ids = {s["place_id"] for s in sp}
     rows = {}
     for r in load("tenants"):
@@ -92,7 +96,7 @@ def to_csv():
             # confirmed = the company's own Maps address names the coworking brand (e.g. "BHIVE, L-148")
             brands = {n.split()[0].lower() for n in r["building"].split(" | ") if len(n.split()[0]) > 3}
             yes = "confirmed" if any(b in snip.lower() for b in brands) or r["d"] <= 15 else "nearby"
-            w.writerow([r["name"], snip, r["building"], yes, r["d"], r["lat"], r["lng"], r["url"]])
+            w.writerow([cell(r["name"]), cell(snip), cell(r["building"]), yes, r["d"], r["lat"], r["lng"], r["url"]])
     print(f"spaces.csv {len(sp)} rows; companies.csv {len(rows)} rows "
           f"({len({r['name'] for r in rows.values()})} unique companies)")
 

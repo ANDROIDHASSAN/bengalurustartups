@@ -55,11 +55,13 @@ def pid(url):
     m = re.search(r"!19s(ChIJ[\w-]+)", url); return m.group(1) if m else ""
 
 rows = []
+unq = lambda v: v[1:] if v[:2] in ("'=", "'+", "'-", "'@", "'\t", "'\r") else v  # undo build.cell()
 for r in csv.DictReader(open(D / "companies.csv")):
+    r = {k: unq(v) for k, v in r.items()}
     lat, lng = float(r["lat"]), float(r["lng"]); cat = category(r["category_address"])
     rows.append([r["company"], cat, sector(cat, r["company"]), r["coworking_building"],
                  r["in_building"] == "confirmed", round(lat, 6), round(lng, 6), area(lat, lng), pid(r["maps_url"])])
-spaces = [[r["name"], round(float(r["lat"]), 6), round(float(r["lng"]), 6), pid(r["maps_url"])]
+spaces = [[unq(r["name"]), round(float(r["lat"]), 6), round(float(r["lng"]), 6), pid(r["maps_url"])]
           for r in csv.DictReader(open(D / "spaces.csv"))]
 EN = {}  # web research from data/research/enrich_out_*.jsonl, keyed by lowercase company name
 for f in sorted((D / "data" / "research").glob("enrich_out_*.jsonl")):
