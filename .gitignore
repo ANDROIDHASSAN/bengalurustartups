@@ -4,3 +4,5 @@ __pycache__/
 # scan run state, not data
 data/*.queue.json
 data/x.jsonl
+.vercel
+.env*
