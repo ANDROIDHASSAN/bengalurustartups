@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+.vercel/
+# scan run state, not data
+data/*.queue.json
+data/x.jsonl

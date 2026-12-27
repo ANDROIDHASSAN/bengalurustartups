@@ -1,0 +1,38 @@
+name: map data
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Rebuild map/data.js (runs map.py self-checks)
+        run: python3 map.py
+
+      - name: data.js is committed and up to date
+        run: |
+          git diff --stat --exit-code map/data.js || {
+            echo "::error::map/data.js is stale. Run 'python3 map.py' and commit the result."; exit 1; }
+
+      - name: data.js loads and every row is well formed
+        run: |
+          node -e '
+            const window = {}; eval(require("fs").readFileSync("map/data.js", "utf8"));
+            const bad = window.CO.filter(r => typeof r[0] !== "string" || !r[0] || !(Math.abs(r[5] - 12.97) < 0.4) || !(Math.abs(r[6] - 77.6) < 0.4));
+            if (bad.length) { console.error("bad rows", bad.slice(0, 5)); process.exit(1); }
+            console.log(window.CO.length, "listings,", window.SP.length, "spaces,", Object.keys(window.EN).length, "researched");
+          '

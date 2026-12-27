@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bengaluru Startups: who works in Bengaluru's coworking spaces</title>
+<meta name="description" content="A 3D map of about 2,100 companies inside Bengaluru's coworking buildings. Fly to a building, step inside floor by floor, see what each company does, its funding and whether it is hiring.">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+:root{color-scheme:dark;--bg:#050b08;--glass:rgba(8,20,14,.82);--line:rgba(120,255,190,.14);--ink:#e8f3ec;--mute:#8fa89a;--acc:#00e08a;--gold:#ffd166}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#map{position:fixed;inset:0}
+.panel{position:fixed;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);z-index:2}
+#side{top:14px;left:14px;bottom:14px;width:360px;display:flex;flex-direction:column;overflow:hidden}
+header{padding:18px 18px 8px}
+h1{font:700 30px/1.02 'Space Grotesk',sans-serif;margin:0;letter-spacing:-.5px}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{color:var(--mute);font-size:13px;margin:6px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 2px}
+.stats b{display:block;font:600 22px/1.1 'Space Grotesk',sans-serif;color:var(--acc)}
+.stats span{font-size:12px;color:var(--mute)}
+.ctl{padding:8px 18px 10px;display:grid;gap:8px}
+input,select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 12px Inter,sans-serif;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:30px}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chip.off{opacity:.35}
+.count{padding:8px 18px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+#list{overflow-y:auto;flex:1;padding:0 8px 8px}
+.it{padding:9px 10px;border-radius:10px;cursor:pointer}
+.it:hover{background:rgba(0,224,138,.08)}
+.it b{display:block;font-weight:600}
+.it small{color:var(--mute);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11px;padding:1px 6px;border-radius:5px;background:rgba(0,224,138,.15);color:var(--acc);margin-left:5px;font-weight:500}
+.tag.g{background:rgba(255,209,102,.15);color:var(--gold)}
+.tag.w{background:rgba(185,168,255,.15);color:#b9a8ff}
+.more{width:100%;margin:8px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:500 14px Inter}
+#inside{top:14px;right:14px;bottom:14px;width:430px;display:none;flex-direction:column;overflow:hidden}
+#inside.on{display:flex;animation:slide .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.ih{padding:16px 18px 6px;display:flex;gap:10px;align-items:flex-start}
+.ih h2{font:700 22px/1.1 'Space Grotesk',sans-serif;margin:0;flex:1}
+.x{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:18px;flex:none}
+.meta{padding:0 18px;color:var(--mute);font-size:13px}
+.kpis{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px 0}
+.kpis span{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line)}
+.kpis b{color:var(--acc)}
+.scene{height:330px;perspective:1100px;position:relative;flex:none;overflow:hidden;cursor:grab;touch-action:none}
+.scene:active{cursor:grabbing}
+.tower{position:absolute;left:50%;top:58%;transform-style:preserve-3d}
+.floor{position:absolute;transform-style:preserve-3d;display:grid;gap:4px;padding:5px;background:rgba(0,224,138,.06);border:1px solid rgba(0,224,138,.35);box-shadow:0 0 24px rgba(0,224,138,.12)}
+.floor.lit{background:rgba(255,209,102,.1);border-color:var(--gold)}
+.room{width:30px;height:30px;border-radius:3px;cursor:pointer;transition:transform .15s,box-shadow .15s;opacity:.92}
+.room:hover,.room.sel{transform:translateZ(10px);box-shadow:0 0 14px currentColor;opacity:1}
+.room.sel{outline:2px solid #fff}
+.room.dim{opacity:.18}
+.fl{position:absolute;font:600 10px Inter;color:var(--mute);white-space:nowrap}
+.hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
+#card{margin:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);padding:14px;display:none}
+#card.on{display:block;animation:slide .3s}
+#card h3{font:600 18px/1.2 'Space Grotesk',sans-serif;margin:0 0 4px}
+#card p{margin:6px 0;font-size:14px}
+#card .m{color:var(--mute);font-size:12.5px;margin:2px 0}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btns a{font:600 13px Inter;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--ink);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
+.btns a.go{background:var(--acc);color:#03130b;border-color:var(--acc)}
+#rooms{overflow-y:auto;flex:1;padding:8px}
+.maplibregl-ctrl-attrib{background:rgba(5,11,8,.7)!important;color:var(--mute)}
+.maplibregl-ctrl-attrib a{color:var(--mute)!important}
+.maplibregl-popup-content{background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:10px;font:13px Inter;padding:8px 12px}
+.maplibregl-popup-tip{display:none}
+#loading{position:fixed;inset:0;display:grid;place-items:center;z-index:5;background:var(--bg);font:600 18px 'Space Grotesk';color:var(--acc);transition:opacity .6s}
+@media(max-width:860px){
+  #side{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:46vh}
+  header h1{font-size:22px}.stats{display:none}
+  #inside{top:8px;left:8px;right:8px;bottom:auto;width:auto;max-height:62vh}
+  .scene{height:220px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="loading">Building Bengaluru…</div>
+<div id="map"></div>
+<aside id="side" class="panel">
+  <header>
+    <h1>Who works where in <em>Bengaluru</em></h1>
+    <p class="sub">Every glowing tower is a coworking building. Taller means more companies. Click one to step inside.</p>
+    <div class="stats"><div><b id="sC">–</b><span>companies</span></div><div><b id="sB">–</b><span>buildings</span></div><div><b id="sF">–</b><span>funded</span></div></div>
+  </header>
+  <div class="ctl">
+    <input id="q" type="search" placeholder="Search company, building or what they do" autocomplete="off">
+    <div class="row">
+      <select id="area" aria-label="Area"></select>
+      <select id="kind" aria-label="Company kind">
+        <option value="">All companies</option><option value="startup">Startups and scaleups</option><option value="funded">Funded</option><option value="early">Early stage</option><option value="hiring">Hiring now</option><option value="mnc">MNC offices</option><option value="sme">Small businesses</option>
+      </select>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+</aside>
+<aside id="inside" class="panel" aria-label="Inside the building">
+  <div class="ih"><h2 id="bName"></h2><button class="x" id="close" aria-label="Leave building">✕</button></div>
+  <div class="meta" id="bMeta"></div>
+  <div class="kpis" id="bKpi"></div>
+  <div class="scene" id="scene"><div class="tower" id="tower"></div><div class="hint">Drag to turn the building · click an office</div></div>
+  <div id="card"></div>
+  <div id="rooms"></div>
+</aside>
+<script src="data.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+{
+const COL={"Software & IT":"#00e08a","Real estate":"#f2b134","Manufacturing":"#ff7a59","Consulting":"#5aa9ff","Marketing & media":"#e36bd8","Health":"#ff5d73","Coworking":"#ffffff","Finance":"#b28dff","Staffing & HR":"#3dd6d0","Education":"#c6e04a","Legal":"#d9a07a","Other":"#7d8f86"};
+const FUND=['pre_seed','seed','series_a','series_b','series_c_plus'];
+const STAGE={pre_seed:'Pre-seed',seed:'Seed',series_a:'Series A',series_b:'Series B',series_c_plus:'Series C+',public:'Public',acquired:'Acquired',bootstrapped:'Bootstrapped'};
+const TYPE={startup:'Startup',scaleup:'Scaleup',sme:'SME',mnc_office:'MNC office',enterprise_office:'Enterprise office',agency_services:'Agency / services',coworking_operator:'Coworking operator',real_estate:'Real estate',govt_ngo:'Govt / NGO',other:'Other'};
+const KIND={startup:e=>e&&/^(startup|scaleup)$/.test(e.t),funded:e=>e&&FUND.includes(e.f),early:e=>e&&['pre_seed','seed','series_a'].includes(e.f),mnc:e=>e&&/^(mnc_office|enterprise_office)$/.test(e.t),sme:e=>e&&e.t==='sme',hiring:e=>e&&e.j==='yes'};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https?:\/\//.test(u||'')?u:'';
+const $=id=>document.getElementById(id);
+const EN=window.EN||{};
+const co=window.CO.map((r,i)=>({i,n:r[0],cat:r[1],sec:r[2],b:r[3],c:r[4],lat:r[5],lng:r[6],a:r[7],id:r[8],w:r[9]==='w',e:EN[r[0].trim().toLowerCase()]||null}));
+
+// one tower per coworking building, at the mean position of its Maps listings
+const B=new Map();
+co.forEach(x=>{let b=B.get(x.b);if(!b)B.set(x.b,b={name:x.b,a:x.a,list:[],la:0,ln:0,k:0});b.list.push(x);if(!x.w||!b.k){b.la+=x.lat;b.ln+=x.lng;b.k++}});
+const blds=[...B.values()].map((b,i)=>Object.assign(b,{i,lat:b.la/b.k,lng:b.ln/b.k}));
+const score=x=>(x.e&&x.e.j==='yes'?4:0)+(x.e&&FUND.includes(x.e.f)?3:0)+(x.e&&/startup|scaleup/.test(x.e.t)?2:0)+(x.c?1:0);
+blds.forEach(b=>b.list.sort((p,q)=>score(q)-score(p)||p.n.localeCompare(q.n)));
+const short=b=>b.name.split('|')[0].trim().slice(0,28);
+
+$('sC').textContent=new Set(co.map(x=>x.n.toLowerCase())).size.toLocaleString('en-IN');
+$('sB').textContent=blds.length;
+$('sF').textContent=co.filter(x=>KIND.funded(x.e)).length;
+const cnt=k=>co.reduce((m,x)=>(m[x[k]]=(m[x[k]]||0)+1,m),{});
+const ac=cnt('a');
+$('area').innerHTML='<option value="">All areas</option>'+Object.keys(ac).filter(a=>a!=='Other').sort().map(a=>`<option>${esc(a)}</option>`).join('')+'<option>Other</option>';
+const sc=cnt('sec'),on=new Set(Object.keys(sc));
+$('chips').innerHTML=Object.keys(COL).filter(s=>sc[s]).map(s=>`<button class="chip" data-s="${esc(s)}"><i style="background:${COL[s]}"></i>${esc(s)}</button>`).join('');
+
+const match=x=>{const q=$('q').value.trim().toLowerCase(),a=$('area').value,k=$('kind').value;
+  return on.has(x.sec)&&(!a||x.a===a)&&(!k||KIND[k](x.e))&&(!q||x.n.toLowerCase().includes(q)||x.b.toLowerCase().includes(q)||(x.e?.d||'').toLowerCase().includes(q))};
+
+// ---------- map ----------
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',center:[77.63,12.955],zoom:11.9,pitch:58,bearing:-18,maxPitch:78,attributionControl:{compact:true}});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
+
+const ring=(lat,lng,r)=>{const p=[];for(let k=0;k<=40;k++){const t=k/40*2*Math.PI;p.push([lng+r*Math.cos(t)/(111320*Math.cos(lat*Math.PI/180)),lat+r*Math.sin(t)/111320])}return [p]};
+let sel=null,hits=new Map();
+const height=n=>n?Math.min(380,60+n*5):6;
+const towers=()=>({type:'FeatureCollection',features:blds.map(b=>{const n=hits.get(b.i)||0;
+  return {type:'Feature',properties:{i:b.i,n,h:height(n),sel:sel===b.i?1:0},geometry:{type:'Polygon',coordinates:ring(b.lat,b.lng,n?Math.min(55,26+Math.sqrt(n)*3):12)}}})});
+const points=()=>({type:'FeatureCollection',features:blds.filter(b=>hits.get(b.i)).map(b=>({type:'Feature',properties:{label:`${short(b)} · ${hits.get(b.i)}`},geometry:{type:'Point',coordinates:[b.lng,b.lat]}}))});
+
+map.on('load',()=>{
+  const st=map.getStyle(),vec=Object.keys(st.sources).find(k=>st.sources[k].type==='vector');
+  const labelBefore=st.layers.find(l=>l.type==='symbol')?.id;
+  // the real city: OpenStreetMap building footprints extruded to their heights
+  if(map.getLayer('building'))map.setLayoutProperty('building','visibility','none');
+  map.addLayer({id:'city-3d',type:'fill-extrusion',source:vec,'source-layer':'building',minzoom:12.5,
+    paint:{'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','render_height'],8],0,'#0f1d17',40,'#172b22',120,'#203f30'],
+      'fill-extrusion-height':['interpolate',['linear'],['zoom'],12.5,0,14,['coalesce',['get','render_height'],8]],
+      'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.9}},labelBefore);
+  map.addSource('towers',{type:'geojson',data:towers()});
+  map.addLayer({id:'glow',type:'circle',source:'towers',paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,6,16,40],'circle-color':['case',['==',['get','sel'],1],'#ffd166','#00e08a'],'circle-opacity':['case',['>',['get','n'],0],.12,0],'circle-blur':1}});
+  map.addLayer({id:'towers',type:'fill-extrusion',source:'towers',
+    paint:{'fill-extrusion-color':['case',['==',['get','sel'],1],'#ffd166',['interpolate',['linear'],['get','n'],0,'#24332c',1,'#0b8a57',20,'#00e08a',80,'#7dffc8']],
+      'fill-extrusion-height':['get','h'],'fill-extrusion-base':0,'fill-extrusion-opacity':.88,'fill-extrusion-vertical-gradient':true}});
+  map.addSource('pts',{type:'geojson',data:points()});
+  map.addLayer({id:'labels',type:'symbol',source:'pts',minzoom:13.2,layout:{'text-field':['get','label'],'text-font':['Noto Sans Regular'],'text-size':12,'text-offset':[0,-1.2],'text-anchor':'bottom'},
+    paint:{'text-color':'#d8ffe9','text-halo-color':'#03130b','text-halo-width':1.6}});
+  const tip=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12});
+  map.on('mousemove','towers',ev=>{const p=ev.features[0].properties;if(!p.n){tip.remove();return}map.getCanvas().style.cursor='pointer';
+    const b=blds[p.i];tip.setLngLat(ev.lngLat).setHTML(`<b>${esc(b.name)}</b><br>${p.n} companies · ${esc(b.a)}`).addTo(map)});
+  map.on('mouseleave','towers',()=>{map.getCanvas().style.cursor='';tip.remove()});
+  map.on('click','towers',ev=>{const p=ev.features[0].properties;if(p.n)enter(p.i)});
+  apply();orbit();hideLoading();
+});
+const hideLoading=()=>{const l=$('loading');if(!l)return;l.style.opacity=0;setTimeout(()=>l.remove(),700)};
+setTimeout(hideLoading,6000);
+
+// slow orbit until the viewer touches the map
+let spinning=true;
+function orbit(){if(!spinning||matchMedia('(prefers-reduced-motion: reduce)').matches)return;map.rotateTo(map.getBearing()+40,{duration:30000,easing:t=>t})}
+map.on('moveend',()=>{if(spinning&&sel===null)orbit()});
+['mousedown','touchstart','wheel'].forEach(e=>map.getCanvas().addEventListener(e,()=>{spinning=false;map.stop()},{passive:true}));
+
+// ---------- list + filters ----------
+let shown=[],lim=120;
+function apply(){
+  shown=co.filter(match);hits=new Map();shown.forEach(x=>{const b=B.get(x.b);hits.set(b.i,(hits.get(b.i)||0)+1)});
+  if(map.getSource('towers')){map.getSource('towers').setData(towers());map.getSource('pts').setData(points())}
+  shown.sort((p,q)=>score(q)-score(p)||p.n.localeCompare(q.n));lim=120;
+  $('count').textContent=`${shown.length.toLocaleString('en-IN')} companies in ${hits.size} buildings`;
+  renderList();if(sel!==null)renderInside();
+}
+const tags=x=>`${x.e&&x.e.j==='yes'?'<span class="tag">hiring</span>':''}${x.e&&FUND.includes(x.e.f)?`<span class="tag g">${esc(STAGE[x.e.f])}</span>`:''}${x.w?'<span class="tag w">web</span>':''}`;
+function renderList(){
+  $('list').innerHTML=shown.slice(0,lim).map(x=>`<div class="it" data-i="${x.i}"><b>${esc(x.n)}${tags(x)}</b><small>${esc(x.e?.d||x.cat||x.sec)}</small><small>${esc(short(B.get(x.b)))} · ${esc(x.a)}</small></div>`).join('')+(shown.length>lim?'<button class="more" id="more">Show more</button>':'');
+  const m=$('more');if(m)m.onclick=()=>{lim+=120;renderList()};
+}
+$('list').onclick=e=>{const it=e.target.closest('.it');if(!it)return;const x=co[+it.dataset.i];enter(B.get(x.b).i,x.i)};
+$('chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const s=c.dataset.s;
+  if(on.size===Object.keys(sc).length){on.clear();on.add(s)}else on.has(s)?on.delete(s):on.add(s);
+  if(!on.size)Object.keys(sc).forEach(k=>on.add(k));
+  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('off',!on.has(b.dataset.s)));apply()};
+let tq;$('q').oninput=()=>{clearTimeout(tq);tq=setTimeout(apply,160)};
+$('kind').onchange=apply;
+$('area').onchange=()=>{apply();if(!$('area').value||!shown.length)return;
+  const bb=shown.reduce((m,x)=>[[Math.min(m[0][0],x.lng),Math.min(m[0][1],x.lat)],[Math.max(m[1][0],x.lng),Math.max(m[1][1],x.lat)]],[[180,90],[-180,-90]]);
+  spinning=false;map.fitBounds(bb,{padding:90,pitch:60,maxZoom:16,duration:1800})};
+
+// ---------- inside a building ----------
+let rot=-38,pick=null;
+function enter(bi,ci){
+  sel=bi;spinning=false;pick=ci??null;const b=blds[bi];
+  map.getSource('towers').setData(towers());
+  const wide=innerWidth>860;
+  map.flyTo({center:[b.lng,b.lat],zoom:17.3,pitch:66,bearing:map.getBearing()+30,duration:2400,essential:true,offset:[wide?-60:0,wide?0:140]});
+  $('inside').classList.add('on');renderInside();
+  if(pick!==null)showCard(co[pick]);else $('card').classList.remove('on');
+}
+function leave(){sel=null;pick=null;$('inside').classList.remove('on');map.getSource('towers').setData(towers());map.easeTo({zoom:13.5,pitch:55,duration:1400})}
+$('close').onclick=leave;addEventListener('keydown',e=>{if(e.key==='Escape'&&sel!==null)leave()});
+
+function renderInside(){
+  const b=blds[sel],all=b.list,vis=new Set(all.filter(match).map(x=>x.i));
+  $('bName').textContent=short(b);
+  $('bMeta').textContent=`${b.a} · ${all.length} companies · ${all.filter(x=>x.c).length} confirmed inside · ${all.filter(x=>x.w).length} registered here`;
+  const k=f=>all.filter(x=>f(x.e)).length;
+  $('bKpi').innerHTML=[['startups',k(KIND.startup)],['funded',k(KIND.funded)],['hiring',k(KIND.hiring)],['MNC offices',k(KIND.mnc)]].filter(v=>v[1]).map(([l,v])=>`<span><b>${v}</b> ${l}</span>`).join('');
+  // the tower: each company is an office, hiring and funded ones on the lower floors
+  const per=all.length>60?9:all.length>20?6:4,cols=per===4?2:3,floors=Math.ceil(all.length/per);
+  const gap=Math.max(9,Math.min(30,240/floors)),w=cols*34+10;
+  let h='';
+  for(let f=0;f<floors;f++){
+    const rooms=all.slice(f*per,f*per+per),lit=rooms.some(x=>x.i===pick);
+    h+=`<div class="floor${lit?' lit':''}" style="grid-template-columns:repeat(${cols},30px);transform:translate(-50%,-50%) translateZ(${f*gap}px)">${rooms.map(x=>`<div class="room${vis.has(x.i)?'':' dim'}${x.i===pick?' sel':''}" data-i="${x.i}" title="${esc(x.n)}" style="background:${COL[x.sec]};color:${COL[x.sec]}"></div>`).join('')}</div>`;
+    if(f%Math.max(1,Math.round(floors/8))===0)h+=`<div class="fl" style="transform:translate(${w/2+8}px,-50%) translateZ(${f*gap}px)">${f?f+'F':'G'}</div>`;
+  }
+  const t=$('tower');t.innerHTML=h;t.dataset.lift=floors*gap/2;t.dataset.k=Math.min(2,Math.max(.8,200/Math.max(floors*gap,w)));spin();
+  $('rooms').innerHTML=all.map((x,j)=>`<div class="it" data-i="${x.i}" style="${vis.has(x.i)?'':'opacity:.45'}"><b>${esc(x.n)}${tags(x)}</b><small>${Math.floor(j/per)?Math.floor(j/per)+'F':'Ground'} · ${esc(x.e?.d||x.cat||x.sec)}</small></div>`).join('');
+}
+const spin=()=>{const t=$('tower');t.style.transform=`scale(${t.dataset.k||1}) rotateX(62deg) rotateZ(${rot}deg) translateZ(-${t.dataset.lift||0}px)`};
+const pickRoom=i=>{pick=i;renderInside();showCard(co[i]);$('card').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('tower').onclick=e=>{const r=e.target.closest('.room');if(r)pickRoom(+r.dataset.i)};
+$('rooms').onclick=e=>{const r=e.target.closest('.it');if(r)pickRoom(+r.dataset.i)};
+{let sx=null;const s=$('scene');
+  s.addEventListener('pointerdown',e=>{if(e.target.closest('.room'))return;sx=e.clientX;s.setPointerCapture(e.pointerId)});
+  s.addEventListener('pointermove',e=>{if(sx===null)return;rot+=(e.clientX-sx)*.4;sx=e.clientX;spin()});
+  s.addEventListener('pointerup',()=>sx=null);}
+
+apply();
+function showCard(x){
+  const e=x.e||{},q=encodeURIComponent(x.n);
+  const gm='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.id?x.n:x.n+' Bengaluru')+(x.id?'&query_place_id='+encodeURIComponent(x.id):'');
+  $('card').innerHTML=`<h3>${esc(x.n)}</h3>${e.d?`<p>${esc(e.d)}</p>`:''}
+    <div class="m">${[TYPE[e.t],e.s,STAGE[e.f],e.y&&'founded '+e.y,e.h&&e.h+' people'].filter(Boolean).map(esc).join(' · ')||esc(x.cat||x.sec)}</div>
+    ${e.r?`<div class="m">Last round: ${esc(e.r)}</div>`:''}${e.i&&e.i.length?`<div class="m">Investors: ${esc(e.i.join(', '))}</div>`:''}${e.n?`<div class="m">${esc(e.n)}</div>`:''}
+    <div class="m">${x.w?'Registered address in this building (public company records)':x.c?'Listed inside this building on Google Maps':'Listed within 60 m of this building'}${e.c==='low'?' · low-confidence research':''}</div>
+    <div class="btns">
+      <a class="go" href="https://www.linkedin.com/jobs/search/?keywords=${q}&location=Bengaluru" target="_blank" rel="noopener">${e.j==='yes'?'Apply · hiring now':'Find jobs'}</a>
+      <a href="https://www.google.com/search?q=${q}+careers" target="_blank" rel="noopener">Careers page</a>
+      ${url(e.w)?`<a href="${esc(e.w)}" target="_blank" rel="noopener">Website</a>`:''}
+      <a href="${gm}" target="_blank" rel="noopener">Maps</a>
+      ${url(e.u)?`<a href="${esc(e.u)}" target="_blank" rel="noopener">Source</a>`:''}
+    </div>`;
+  $('card').classList.add('on');
+}
+}
+</script>
+</body>
+</html>
