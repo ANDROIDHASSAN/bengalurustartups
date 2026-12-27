@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>UI options — bengalurustartups</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.45 Inter,system-ui,-apple-system,sans-serif;background:#0b0b10;color:#eee;padding:32px}
+h1{font-size:22px;margin-bottom:4px}.sub{color:#999;margin-bottom:28px}
+.opt{margin-bottom:56px}.opt h2{font-size:18px;margin-bottom:4px}.opt p.d{color:#aaa;margin-bottom:14px;max-width:820px}
+.frame{height:600px;border-radius:18px;overflow:hidden;position:relative;border:1px solid #222}
+
+/* A — Night city */
+.a{background:radial-gradient(ellipse at 50% 120%,#1b2440 0,#07090f 60%)}
+.a .grid{position:absolute;inset:0;background:
+ linear-gradient(transparent 0 calc(100% - 1px),#ffffff08 0) 0 0/60px 60px,
+ linear-gradient(90deg,transparent 0 calc(100% - 1px),#ffffff08 0) 0 0/60px 60px;transform:perspective(700px) rotateX(55deg) scale(2);transform-origin:50% 100%}
+.a .t{position:absolute;bottom:var(--b);left:var(--l);width:var(--w,26px);height:var(--h);background:linear-gradient(#7cc4ff,#2b5cff40);border-radius:4px 4px 0 0;box-shadow:0 0 30px #4f8cff80}
+.a .t.hot{background:linear-gradient(#ffd166,#ff8a3d40);box-shadow:0 0 40px #ffb34799}
+.a .pill{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:520px;background:#ffffff12;backdrop-filter:blur(14px);border:1px solid #ffffff22;border-radius:999px;padding:12px 20px;color:#bbb}
+.a .chips{position:absolute;top:70px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.a .chips span{background:#ffffff10;border:1px solid #ffffff1f;padding:5px 12px;border-radius:99px;font-size:12px}
+.a .chips span.on{background:#ffd166;color:#111}
+.a .card{position:absolute;right:20px;top:20px;bottom:20px;width:340px;background:#0e1018ee;border:1px solid #ffffff1a;border-radius:16px;padding:18px;backdrop-filter:blur(10px)}
+.a .card h3{font-size:18px}.muted{color:#8b8fa3;font-size:12px}
+.kp{display:flex;gap:8px;margin:14px 0}.kp div{flex:1;background:#ffffff0a;border-radius:10px;padding:8px}.kp b{display:block;font-size:18px}
+.co{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #ffffff10}
+.lg{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:700;background:#2b5cff}
+.co .n{flex:1}.bd{font-size:10px;padding:2px 7px;border-radius:99px;background:#1f8a5a;margin-left:4px}.bd.f{background:#6b3cff}
+.btn{background:#ffd166;color:#111;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600}
+.a .rail{position:absolute;left:20px;bottom:20px;right:380px;display:flex;gap:10px}
+.a .rail div{flex:1;background:#0e1018dd;border:1px solid #ffffff1a;border-radius:12px;padding:10px}
+
+/* B — Directory first, light */
+.b{background:#f6f5f2;color:#161616;display:grid;grid-template-columns:1fr 420px}
+.b .left{padding:24px;overflow:hidden}
+.b .top{display:flex;gap:10px;margin-bottom:16px}.b .s{flex:1;background:#fff;border:1px solid #e3e1da;border-radius:12px;padding:12px 14px;color:#888}
+.b .f{background:#fff;border:1px solid #e3e1da;border-radius:12px;padding:12px 14px}
+.b .stat{display:flex;gap:24px;margin-bottom:14px}.b .stat b{font-size:26px;display:block}
+.b .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.b .c{background:#fff;border:1px solid #e9e7e0;border-radius:14px;padding:14px}
+.b .c .lg{color:#fff;margin-bottom:10px}.b .c h4{font-size:15px}.b .c .m{color:#777;font-size:12px;margin:2px 0 10px}
+.tg{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:#eef3ff;color:#2848c8;margin:0 4px 4px 0}
+.tg.g{background:#e7f7ee;color:#167a46}.tg.o{background:#fff3e0;color:#b25e00}
+.b .map{background:#e7ecef;position:relative;border-left:1px solid #ddd}
+.b .map i{position:absolute;width:14px;height:14px;border-radius:50%;background:#2b5cff;border:3px solid #fff;box-shadow:0 2px 6px #0003}
+.b .map i.big{width:26px;height:26px;background:#ff5a36}
+.b .road{position:absolute;background:#fff;height:6px;transform-origin:left}
+
+/* C — Isometric game */
+.c{background:linear-gradient(#1a0b2e,#0d0620);overflow:hidden}
+.c .iso{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) rotateX(60deg) rotateZ(-45deg);transform-style:preserve-3d}
+.c .blk{position:absolute;left:var(--x);top:var(--y);width:70px;height:70px;transform-style:preserve-3d}
+.c .blk .tp{position:absolute;inset:0;transform:translateZ(var(--h));background:var(--c);opacity:.95}
+.c .blk .sa{position:absolute;left:0;bottom:0;width:70px;height:var(--h);transform-origin:bottom;transform:rotateX(-90deg);background:linear-gradient(var(--c),#000);filter:brightness(.7)}
+.c .blk .sb{position:absolute;right:0;top:0;width:var(--h);height:70px;transform-origin:right;transform:rotateY(90deg);background:linear-gradient(90deg,#000,var(--c));filter:brightness(.5)}
+.c .hud{position:absolute;top:18px;left:18px;right:18px;display:flex;justify-content:space-between}
+.c .hud div{background:#ffffff10;border:1px solid #ff4fd855;border-radius:10px;padding:8px 14px;font-family:ui-monospace,monospace;font-size:12px;color:#ffb3f0}
+.c .floor{position:absolute;right:18px;bottom:18px;width:330px;background:#12082aee;border:1px solid #ff4fd855;border-radius:14px;padding:14px}
+.c .fl{display:flex;gap:6px;align-items:center;margin:6px 0}.c .fl em{font-style:normal;width:30px;color:#ff8ae6;font-family:ui-monospace,monospace;font-size:11px}
+.c .door{flex:1;background:#2a1450;border:1px solid #5d2fa8;border-radius:6px;padding:6px;font-size:11px;text-align:center}
+.c .door.h{border-color:#3dffb0;color:#3dffb0}
+</style></head><body>
+<h1>bengalurustartups — UI options</h1>
+<div class="sub">Static mockups only, with real names from the data. Pick one and the live site gets rebuilt in that style.</div>
+
+<section class="opt"><h2>A · Night City</h2>
+<p class="d">Full-screen 3D night map. A floating search pill and filter chips sit on top. Towers glow, and the gold ones are hiring. Click a tower and a place card slides open with companies, funding badges and an Apply button. Along the bottom, a rail shows the best buildings. Feels like Apple Maps at night.</p>
+<div class="frame a"><div class="grid"></div>
+<div class="t" style="--l:14%;--b:120px;--h:120px"></div><div class="t hot" style="--l:22%;--b:90px;--h:220px;--w:34px"></div>
+<div class="t" style="--l:31%;--b:140px;--h:80px"></div><div class="t" style="--l:38%;--b:100px;--h:160px"></div>
+<div class="t hot" style="--l:47%;--b:130px;--h:260px;--w:38px"></div><div class="t" style="--l:56%;--b:110px;--h:110px"></div>
+<div class="pill">🔍 Search 2,166 companies, brands, buildings… e.g. "Decentro"</div>
+<div class="chips"><span class="on">Hiring</span><span>Funded</span><span>Startups</span><span>Fintech</span><span>AI</span><span>Indiranagar</span></div>
+<div class="card"><h3>91springboard Indiranagar</h3><div class="muted">80 Feet Rd · Indiranagar · coworking</div>
+<div class="kp"><div><b>14</b><span class="muted">companies</span></div><div><b>5</b><span class="muted">hiring</span></div><div><b>3</b><span class="muted">funded</span></div></div>
+<div class="co"><div class="lg">D</div><div class="n">Decentro<span class="bd f">Series B</span><div class="muted">Banking APIs · Fintech</div></div><span class="btn">Apply</span></div>
+<div class="co"><div class="lg" style="background:#ff7a45">I</div><div class="n">ITILITE<span class="bd">Hiring</span><div class="muted">Travel & expense SaaS</div></div><span class="btn">Apply</span></div>
+<div class="co"><div class="lg" style="background:#18a058">F</div><div class="n">FNH Technologies<div class="muted">Software</div></div><span class="btn">Apply</span></div>
+<div class="co"><div class="lg" style="background:#888">P</div><div class="n">Prolance<div class="muted">Interior design</div></div></div></div>
+<div class="rail"><div><b>WeWork Prestige Cube</b><div class="muted">62 companies · 11 hiring</div></div><div><b>Indiqube Edge</b><div class="muted">48 · 7 hiring</div></div><div><b>Awfis Embassy</b><div class="muted">33 · 4 hiring</div></div></div>
+</div></section>
+
+<section class="opt"><h2>B · Directory first (clean, light)</h2>
+<p class="d">Like Crunchbase or Wellfound. The company list is the main thing: rich cards with funding, hiring and sector tags, plus sort by "hiring now" or "recently funded". The map is a side panel that highlights the building on hover. Fastest for actually finding jobs, and the best on mobile.</p>
+<div class="frame b"><div class="left">
+<div class="top"><div class="s">🔍 Company, brand or building — "Decentro"</div><div class="f">Area ▾</div><div class="f">Stage ▾</div><div class="f">Hiring ✓</div></div>
+<div class="stat"><div><b>2,166</b>companies</div><div><b>135</b>buildings</div><div><b>313</b>hiring</div><div><b>220</b>funded</div></div>
+<div class="cards">
+<div class="c"><div class="lg">D</div><h4>Decentro</h4><div class="m">Indiranagar · Urban Vault 732</div><span class="tg">Fintech</span><span class="tg o">Series B</span><span class="tg g">Hiring</span></div>
+<div class="c"><div class="lg" style="background:#ff7a45">I</div><h4>ITILITE</h4><div class="m">Indiranagar · 91springboard</div><span class="tg">SaaS</span><span class="tg o">Series C</span><span class="tg g">Hiring</span></div>
+<div class="c"><div class="lg" style="background:#18a058">F</div><h4>FNH Technologies</h4><div class="m">Indiranagar · 91springboard</div><span class="tg">Software</span></div>
+<div class="c"><div class="lg" style="background:#8a3ffc">S</div><h4>Startup name</h4><div class="m">Koramangala · WeWork</div><span class="tg">AI</span><span class="tg o">Seed</span></div>
+<div class="c"><div class="lg" style="background:#0f62fe">M</div><h4>MNC office</h4><div class="m">HSR · Awfis</div><span class="tg">IT services</span><span class="tg o">Public</span></div>
+<div class="c"><div class="lg" style="background:#da1e28">B</div><h4>Bootstrapped co</h4><div class="m">Whitefield · Indiqube</div><span class="tg">D2C</span><span class="tg g">Hiring</span></div>
+</div></div>
+<div class="map"><span class="road" style="left:0;top:40%;width:100%"></span><span class="road" style="left:45%;top:0;width:100%;transform:rotate(90deg)"></span>
+<i style="left:30%;top:30%"></i><i class="big" style="left:52%;top:44%"></i><i style="left:70%;top:60%"></i><i style="left:40%;top:72%"></i><i style="left:62%;top:22%"></i></div>
+</div></section>
+
+<section class="opt"><h2>C · Isometric game city</h2>
+<p class="d">A stylised isometric Bengaluru that looks like a city-builder game, not a real map. Each block is a coworking building, and its height and colour show company count and how many are hiring. Click one and its floors open as rows of "doors". A green door means the company is hiring. Most fun and most shareable, but the least geographically accurate.</p>
+<div class="frame c">
+<div class="iso">
+<div class="blk" style="--x:0px;--y:0px;--h:90px;--c:#7b3cff"><div class="sa"></div><div class="sb"></div><div class="tp"></div></div>
+<div class="blk" style="--x:100px;--y:0px;--h:160px;--c:#ff4fd8"><div class="sa"></div><div class="sb"></div><div class="tp"></div></div>
+<div class="blk" style="--x:200px;--y:0px;--h:60px;--c:#4f8cff"><div class="sa"></div><div class="sb"></div><div class="tp"></div></div>
+<div class="blk" style="--x:0px;--y:100px;--h:120px;--c:#3dffb0"><div class="sa"></div><div class="sb"></div><div class="tp"></div></div>
+<div class="blk" style="--x:100px;--y:100px;--h:220px;--c:#ffd166"><div class="sa"></div><div class="sb"></div><div class="tp"></div></div>
+<div class="blk" style="--x:200px;--y:100px;--h:80px;--c:#7b3cff"><div class="sa"></div><div class="sb"></div><div class="tp"></div></div>
+<div class="blk" style="--x:100px;--y:200px;--h:110px;--c:#4f8cff"><div class="sa"></div><div class="sb"></div><div class="tp"></div></div>
+</div>
+<div class="hud"><div>BENGALURU // 135 BUILDINGS</div><div>🔍 search…</div><div>HIRING: 313</div></div>
+<div class="floor"><b>91springboard Indiranagar</b><div class="muted" style="margin-bottom:8px">tap a door → company card → Apply</div>
+<div class="fl"><em>F3</em><div class="door h">Decentro</div><div class="door h">ITILITE</div></div>
+<div class="fl"><em>F2</em><div class="door">FNH Tech</div><div class="door">Global Pvt</div><div class="door">Unplan</div></div>
+<div class="fl"><em>F1</em><div class="door">Prolance</div><div class="door">+8</div></div></div>
+</div></section>
+</body></html>

@@ -72,7 +72,7 @@ for f in sorted((D / "data" / "research").glob("enrich_out_*.jsonl")):
             k: e.get(src) for k, src in [("w", "website"), ("d", "what_they_do"), ("t", "type"), ("s", "sector"),
                                          ("y", "founded"), ("f", "funding_stage"), ("r", "last_round"), ("i", "investors"),
                                          ("h", "headcount"), ("x", "still_at_building"), ("j", "hiring"), ("n", "notable"),
-                                         ("c", "confidence")] if e.get(src) not in (None, "", [], "unknown")}
+                                         ("c", "confidence"), ("b", "brand")] if e.get(src) not in (None, "", [], "unknown")}
         src = [u for u in e.get("sources") or [] if isinstance(u, str) and u.startswith("http")]
         if src: EN[str(e.get("company", "")).strip().lower()]["u"] = src[0]
 # tenants found on the web (registry addresses), pinned at their building's coordinates; r[9] = "w"

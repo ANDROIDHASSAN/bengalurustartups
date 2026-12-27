@@ -4,266 +4,310 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bengaluru Startups: who works in Bengaluru's coworking spaces</title>
-<meta name="description" content="A 3D map of about 2,100 companies inside Bengaluru's coworking buildings. Fly to a building, step inside floor by floor, see what each company does, its funding and whether it is hiring.">
+<meta name="description" content="An isometric city of about 2,100 companies inside Bengaluru's coworking buildings. Open a building floor by floor, see what each company does, its funding and whether it is hiring.">
 <link rel="preconnect" href="https://fonts.gstatic.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#050b08;--glass:rgba(8,20,14,.82);--line:rgba(120,255,190,.14);--ink:#e8f3ec;--mute:#8fa89a;--acc:#00e08a;--gold:#ffd166}
+:root{color-scheme:dark;--bg:#0d0620;--glass:rgba(18,8,42,.86);--line:rgba(255,79,216,.28);--ink:#f3eaff;--mute:#a996c9;--pink:#ff4fd8;--mint:#3dffb0;--gold:#ffd166;--vio:#8a7dff;--mono:'JetBrains Mono',ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
-#map{position:fixed;inset:0}
-.panel{position:fixed;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);z-index:2}
-#side{top:14px;left:14px;bottom:14px;width:360px;display:flex;flex-direction:column;overflow:hidden}
-header{padding:18px 18px 8px}
-h1{font:700 30px/1.02 'Space Grotesk',sans-serif;margin:0;letter-spacing:-.5px}
-h1 em{font-style:normal;color:var(--acc)}
-.sub{color:var(--mute);font-size:13px;margin:6px 0 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 2px}
-.stats b{display:block;font:600 22px/1.1 'Space Grotesk',sans-serif;color:var(--acc)}
-.stats span{font-size:12px;color:var(--mute)}
-.ctl{padding:8px 18px 10px;display:grid;gap:8px}
-input,select{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink)}
-input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-.row{display:flex;gap:8px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font:500 12px Inter,sans-serif;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:30px}
-.chip i{width:9px;height:9px;border-radius:50%}
-.chip.off{opacity:.35}
-.count{padding:8px 18px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
-#list{overflow-y:auto;flex:1;padding:0 8px 8px}
-.it{padding:9px 10px;border-radius:10px;cursor:pointer}
-.it:hover{background:rgba(0,224,138,.08)}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#2a1050 0,#120830 45%,#07030f 100%);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#city{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#city.drag{cursor:grabbing}#city.hov{cursor:pointer}
+.panel{position:fixed;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;box-shadow:0 0 0 1px rgba(255,79,216,.06),0 24px 70px rgba(0,0,0,.55);z-index:2}
+/* top HUD */
+#hud{top:14px;left:14px;right:14px;display:flex;gap:10px;align-items:center;padding:10px 12px;flex-wrap:wrap}
+.logo{font:700 15px var(--mono);letter-spacing:1px;color:var(--pink);text-shadow:0 0 12px rgba(255,79,216,.6);white-space:nowrap}
+.logo span{color:var(--ink)}
+#q{flex:1 1 260px;font:15px Inter,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink)}
+select{font:14px Inter,sans-serif;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#1a0c36;color:var(--ink)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--pink);outline-offset:1px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:600 12px var(--mono);padding:7px 11px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;min-height:34px}
+.chip.on{color:#12082a;background:var(--k);border-color:var(--k);box-shadow:0 0 14px var(--k)}
+.stat{font:500 12px var(--mono);color:var(--mute);white-space:nowrap}
+.stat b{color:var(--mint);font-weight:700}
+/* results list */
+#side{left:14px;bottom:14px;width:340px;max-height:calc(100vh - 140px);display:flex;flex-direction:column;overflow:hidden}
+#side.min #list{display:none}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font:500 12px var(--mono);color:var(--mute)}
+.tg{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:4px 9px;cursor:pointer;font:600 11px var(--mono)}
+#list{overflow-y:auto;padding:6px}
+.it{padding:8px 10px;border-radius:10px;cursor:pointer}
+.it:hover,.it:focus-visible{background:rgba(255,79,216,.1)}
 .it b{display:block;font-weight:600}
 .it small{color:var(--mute);font-size:12.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tag{font-size:11px;padding:1px 6px;border-radius:5px;background:rgba(0,224,138,.15);color:var(--acc);margin-left:5px;font-weight:500}
-.tag.g{background:rgba(255,209,102,.15);color:var(--gold)}
-.tag.w{background:rgba(185,168,255,.15);color:#b9a8ff}
-.more{width:100%;margin:8px 0;padding:10px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:500 14px Inter}
-#inside{top:14px;right:14px;bottom:14px;width:430px;display:none;flex-direction:column;overflow:hidden}
-#inside.on{display:flex;animation:slide .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes slide{from{transform:translateX(40px);opacity:0}}
-.ih{padding:16px 18px 6px;display:flex;gap:10px;align-items:flex-start}
-.ih h2{font:700 22px/1.1 'Space Grotesk',sans-serif;margin:0;flex:1}
-.x{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:40px;height:40px;cursor:pointer;font-size:18px;flex:none}
-.meta{padding:0 18px;color:var(--mute);font-size:13px}
-.kpis{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px 0}
-.kpis span{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line)}
-.kpis b{color:var(--acc)}
-.scene{height:330px;perspective:1100px;position:relative;flex:none;overflow:hidden;cursor:grab;touch-action:none}
-.scene:active{cursor:grabbing}
-.tower{position:absolute;left:50%;top:58%;transform-style:preserve-3d}
-.floor{position:absolute;transform-style:preserve-3d;display:grid;gap:4px;padding:5px;background:rgba(0,224,138,.06);border:1px solid rgba(0,224,138,.35);box-shadow:0 0 24px rgba(0,224,138,.12)}
-.floor.lit{background:rgba(255,209,102,.1);border-color:var(--gold)}
-.room{width:30px;height:30px;border-radius:3px;cursor:pointer;transition:transform .15s,box-shadow .15s;opacity:.92}
-.room:hover,.room.sel{transform:translateZ(10px);box-shadow:0 0 14px currentColor;opacity:1}
-.room.sel{outline:2px solid #fff}
-.room.dim{opacity:.18}
-.fl{position:absolute;font:600 10px Inter;color:var(--mute);white-space:nowrap}
-.hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
-#card{margin:0 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.3);padding:14px;display:none}
+.tag{font:600 10px var(--mono);padding:1px 6px;border-radius:5px;margin-left:5px;vertical-align:1px}
+.tag.h{background:rgba(61,255,176,.15);color:var(--mint)}
+.tag.f{background:rgba(255,79,216,.15);color:var(--pink)}
+.tag.w{background:rgba(138,125,255,.18);color:#b9b0ff}
+.more{width:100%;margin:6px 0;padding:9px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font:600 12px var(--mono)}
+/* building panel */
+#inside{top:84px;right:14px;bottom:14px;width:420px;display:none;flex-direction:column;overflow:hidden}
+#inside.on{display:flex;animation:slide .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(30px);opacity:0}}
+.ih{padding:14px 16px 4px;display:flex;gap:10px;align-items:flex-start}
+.ih h2{font:700 21px/1.15 'Space Grotesk',sans-serif;margin:0;flex:1}
+.x{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:17px;flex:none}
+.meta{padding:0 16px;color:var(--mute);font-size:12.5px}
+.kpis{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px 4px}
+.kpis span{font:500 11px var(--mono);padding:3px 9px;border-radius:99px;border:1px solid var(--line)}
+.kpis b{color:var(--mint)}
+.legend{padding:2px 16px 8px;font:500 11px var(--mono);color:var(--mute)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+#body{overflow-y:auto;flex:1;padding:0 12px 12px}
+#floors{display:flex;flex-direction:column;gap:5px}
+.fl{display:flex;gap:5px;align-items:stretch}
+.fl em{font:700 10px var(--mono);font-style:normal;color:var(--pink);width:28px;flex:none;display:flex;align-items:center}
+.door{flex:1 1 0;background:#22103f;border:1px solid #4a2a85;border-radius:7px;padding:7px 6px;font:500 11.5px/1.2 Inter;color:var(--ink);cursor:pointer;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:34px}
+.door:hover{border-color:var(--vio);transform:translateY(-1px)}
+.door.h{border-color:var(--mint);color:var(--mint);box-shadow:inset 0 0 12px rgba(61,255,176,.12)}
+.door.f{border-color:var(--pink);color:#ffc2f1}
+.door.sel{background:var(--gold);color:#1a1000;border-color:var(--gold)}
+.door.dim{opacity:.3}
+.door.ph{visibility:hidden}
+.lobby{margin-top:6px;border-top:2px solid var(--pink);padding-top:4px;text-align:center;font:600 10px var(--mono);color:var(--mute);letter-spacing:2px}
+#card{margin:10px 0;border-radius:12px;border:1px solid var(--gold);background:rgba(0,0,0,.35);padding:14px;display:none}
 #card.on{display:block;animation:slide .3s}
 #card h3{font:600 18px/1.2 'Space Grotesk',sans-serif;margin:0 0 4px}
 #card p{margin:6px 0;font-size:14px}
 #card .m{color:var(--mute);font-size:12.5px;margin:2px 0}
 .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .btns a{font:600 13px Inter;padding:9px 12px;border-radius:9px;text-decoration:none;color:var(--ink);border:1px solid var(--line);min-height:40px;display:inline-flex;align-items:center}
-.btns a.go{background:var(--acc);color:#03130b;border-color:var(--acc)}
-#rooms{overflow-y:auto;flex:1;padding:8px}
-.maplibregl-ctrl-attrib{background:rgba(5,11,8,.7)!important;color:var(--mute)}
-.maplibregl-ctrl-attrib a{color:var(--mute)!important}
-.maplibregl-popup-content{background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:10px;font:13px Inter;padding:8px 12px}
-.maplibregl-popup-tip{display:none}
-#loading{position:fixed;inset:0;display:grid;place-items:center;z-index:5;background:var(--bg);font:600 18px 'Space Grotesk';color:var(--acc);transition:opacity .6s}
+.btns a.go{background:var(--mint);color:#04140d;border-color:var(--mint);box-shadow:0 0 16px rgba(61,255,176,.45)}
+/* misc */
+#tip{position:fixed;pointer-events:none;z-index:3;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:7px 11px;font:12.5px Inter;display:none;max-width:260px}
+#tip b{display:block}
+#zoom{position:fixed;right:14px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:6px}
+#zoom button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:700 16px var(--mono);cursor:pointer}
+body.open #zoom{right:448px}
+#help{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:1;font:500 11px var(--mono);color:var(--mute);pointer-events:none;white-space:nowrap}
 @media(max-width:860px){
-  #side{top:auto;left:8px;right:8px;bottom:8px;width:auto;height:46vh}
-  header h1{font-size:22px}.stats{display:none}
-  #inside{top:8px;left:8px;right:8px;bottom:auto;width:auto;max-height:62vh}
-  .scene{height:220px}
+  #hud{top:8px;left:8px;right:8px;padding:8px}.stat,#help{display:none}
+  #side{left:8px;right:8px;width:auto;bottom:8px;max-height:38vh}
+  #inside{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:64vh;z-index:3}
+  body.open #zoom{right:14px;bottom:calc(64vh + 20px)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="loading">Building Bengaluru…</div>
-<div id="map"></div>
-<aside id="side" class="panel">
-  <header>
-    <h1>Who works where in <em>Bengaluru</em></h1>
-    <p class="sub">Every glowing tower is a coworking building. Taller means more companies. Click one to step inside.</p>
-    <div class="stats"><div><b id="sC">–</b><span>companies</span></div><div><b id="sB">–</b><span>buildings</span></div><div><b id="sF">–</b><span>funded</span></div></div>
-  </header>
-  <div class="ctl">
-    <input id="q" type="search" placeholder="Search company, building or what they do" autocomplete="off">
-    <div class="row">
-      <select id="area" aria-label="Area"></select>
-      <select id="kind" aria-label="Company kind">
-        <option value="">All companies</option><option value="startup">Startups and scaleups</option><option value="funded">Funded</option><option value="early">Early stage</option><option value="hiring">Hiring now</option><option value="mnc">MNC offices</option><option value="sme">Small businesses</option>
-      </select>
-    </div>
-    <div class="chips" id="chips"></div>
+<canvas id="city" aria-label="Isometric city of Bengaluru coworking buildings. Use the search and list for keyboard access."></canvas>
+<header id="hud" class="panel">
+  <div class="logo">BENGALURU<span>//STARTUPS</span></div>
+  <input id="q" type="search" placeholder="Search a company, brand, building or what they do" autocomplete="off" aria-label="Search">
+  <div class="chips" id="kinds">
+    <button class="chip" data-k="hiring" style="--k:var(--mint)">HIRING</button>
+    <button class="chip" data-k="funded" style="--k:var(--pink)">FUNDED</button>
+    <button class="chip" data-k="startup" style="--k:var(--vio)">STARTUPS</button>
+    <button class="chip" data-k="mnc" style="--k:#5aa9ff">MNC</button>
   </div>
-  <div class="count" id="count"></div>
+  <select id="sec" aria-label="Sector"></select>
+  <select id="area" aria-label="Area"></select>
+  <div class="stat"><b id="sC">–</b> cos · <b id="sB">–</b> bldgs · <b id="sH">–</b> hiring</div>
+</header>
+<aside id="side" class="panel" aria-label="Results">
+  <div class="sh"><span id="count"></span><button class="tg" id="tgl">HIDE</button></div>
   <div id="list"></div>
 </aside>
 <aside id="inside" class="panel" aria-label="Inside the building">
   <div class="ih"><h2 id="bName"></h2><button class="x" id="close" aria-label="Leave building">✕</button></div>
   <div class="meta" id="bMeta"></div>
   <div class="kpis" id="bKpi"></div>
-  <div class="scene" id="scene"><div class="tower" id="tower"></div><div class="hint">Drag to turn the building · click an office</div></div>
-  <div id="card"></div>
-  <div id="rooms"></div>
+  <div class="legend"><i style="background:var(--mint)"></i>hiring<i style="background:var(--pink)"></i>funded<i style="background:#4a2a85"></i>other</div>
+  <div id="body"><div id="card"></div><div id="floors"></div></div>
 </aside>
+<div id="tip"></div>
+<div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show whole city">⌂</button></div>
+<div id="help">DRAG TO MOVE · SCROLL TO ZOOM · CLICK A BUILDING</div>
 <script src="data.js"></script>
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 {
-const COL={"Software & IT":"#00e08a","Real estate":"#f2b134","Manufacturing":"#ff7a59","Consulting":"#5aa9ff","Marketing & media":"#e36bd8","Health":"#ff5d73","Coworking":"#ffffff","Finance":"#b28dff","Staffing & HR":"#3dd6d0","Education":"#c6e04a","Legal":"#d9a07a","Other":"#7d8f86"};
 const FUND=['pre_seed','seed','series_a','series_b','series_c_plus'];
 const STAGE={pre_seed:'Pre-seed',seed:'Seed',series_a:'Series A',series_b:'Series B',series_c_plus:'Series C+',public:'Public',acquired:'Acquired',bootstrapped:'Bootstrapped'};
 const TYPE={startup:'Startup',scaleup:'Scaleup',sme:'SME',mnc_office:'MNC office',enterprise_office:'Enterprise office',agency_services:'Agency / services',coworking_operator:'Coworking operator',real_estate:'Real estate',govt_ngo:'Govt / NGO',other:'Other'};
-const KIND={startup:e=>e&&/^(startup|scaleup)$/.test(e.t),funded:e=>e&&FUND.includes(e.f),early:e=>e&&['pre_seed','seed','series_a'].includes(e.f),mnc:e=>e&&/^(mnc_office|enterprise_office)$/.test(e.t),sme:e=>e&&e.t==='sme',hiring:e=>e&&e.j==='yes'};
+const KIND={startup:e=>e&&/^(startup|scaleup)$/.test(e.t),funded:e=>e&&FUND.includes(e.f),mnc:e=>e&&/^(mnc_office|enterprise_office)$/.test(e.t),hiring:e=>e&&e.j==='yes'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=u=>/^https?:\/\//.test(u||'')?u:'';
 const $=id=>document.getElementById(id);
 const EN=window.EN||{};
-const co=window.CO.map((r,i)=>({i,n:r[0],cat:r[1],sec:r[2],b:r[3],c:r[4],lat:r[5],lng:r[6],a:r[7],id:r[8],w:r[9]==='w',e:EN[r[0].trim().toLowerCase()]||null}));
+const dom=w=>{try{return new URL(w).hostname.replace(/^www\./,'').split('.')[0]}catch{return ''}};
+const co=window.CO.map((r,i)=>{const e=EN[r[0].trim().toLowerCase()]||null;
+  const nm=r[0].trim().toLowerCase(),bd=e&&(e.b||((/^([A-Z][\w.&' -]{1,28}):\s/.exec(e.d||'')||[])[1]));
+  const brand=bd&&!nm.startsWith(bd.toLowerCase())?bd:'';
+  return {i,n:r[0],brand,cat:r[1],sec:r[2],b:r[3],c:r[4],lat:r[5],lng:r[6],a:r[7],id:r[8],w:r[9]==='w',e,
+    hay:[r[0],brand,e&&dom(e.w),r[3],e&&e.d,r[1]].filter(Boolean).join(' ').toLowerCase()}});
+const title=x=>x.brand?`${x.brand}`:x.n;
 
-// one tower per coworking building, at the mean position of its Maps listings
+// buildings
 const B=new Map();
 co.forEach(x=>{let b=B.get(x.b);if(!b)B.set(x.b,b={name:x.b,a:x.a,list:[],la:0,ln:0,k:0});b.list.push(x);if(!x.w||!b.k){b.la+=x.lat;b.ln+=x.lng;b.k++}});
 const blds=[...B.values()].map((b,i)=>Object.assign(b,{i,lat:b.la/b.k,lng:b.ln/b.k}));
 const score=x=>(x.e&&x.e.j==='yes'?4:0)+(x.e&&FUND.includes(x.e.f)?3:0)+(x.e&&/startup|scaleup/.test(x.e.t)?2:0)+(x.c?1:0);
 blds.forEach(b=>b.list.sort((p,q)=>score(q)-score(p)||p.n.localeCompare(q.n)));
-const short=b=>b.name.split('|')[0].trim().slice(0,28);
+const short=b=>b.name.split('|')[0].replace(/\s*[-–|,].*$/,'').trim().slice(0,30)||b.name.slice(0,30);
 
-$('sC').textContent=new Set(co.map(x=>x.n.toLowerCase())).size.toLocaleString('en-IN');
-$('sB').textContent=blds.length;
-$('sF').textContent=co.filter(x=>KIND.funded(x.e)).length;
+// snap each building to a city grid cell (north up, east right), nudging into the nearest free cell
+const CELL=0.0042,lat0=Math.max(...blds.map(b=>b.lat)),lng0=Math.min(...blds.map(b=>b.lng));
+const taken=new Set();
+blds.slice().sort((p,q)=>q.list.length-p.list.length).forEach(b=>{
+  const gx=Math.round((b.lng-lng0)/CELL),gy=Math.round((lat0-b.lat)/CELL);
+  for(let r=0;r<12;r++)for(let dx=-r;dx<=r;dx++)for(let dy=-r;dy<=r;dy++){
+    if(Math.max(Math.abs(dx),Math.abs(dy))!==r||b.gx!==undefined)continue;
+    const k=(gx+dx)+','+(gy+dy);if(!taken.has(k)){taken.add(k);b.gx=gx+dx;b.gy=gy+dy}}});
+// iso grid: screen x = (gx-gy), screen y = (gx+gy)/2 — rotate the map 45° so the city reads as a diamond
+const districts={};blds.forEach(b=>{if(b.a==='Other')return;const d=districts[b.a]||(districts[b.a]={x:0,y:0,k:0});d.x+=b.gx;d.y+=b.gy;d.k++});
+
+// stats + controls
+const uniq=new Set(co.map(x=>x.n.toLowerCase())).size;
+$('sC').textContent=uniq.toLocaleString('en-IN');$('sB').textContent=blds.length;$('sH').textContent=co.filter(x=>KIND.hiring(x.e)).length;
 const cnt=k=>co.reduce((m,x)=>(m[x[k]]=(m[x[k]]||0)+1,m),{});
-const ac=cnt('a');
+const ac=cnt('a'),sc=cnt('sec');
 $('area').innerHTML='<option value="">All areas</option>'+Object.keys(ac).filter(a=>a!=='Other').sort().map(a=>`<option>${esc(a)}</option>`).join('')+'<option>Other</option>';
-const sc=cnt('sec'),on=new Set(Object.keys(sc));
-$('chips').innerHTML=Object.keys(COL).filter(s=>sc[s]).map(s=>`<button class="chip" data-s="${esc(s)}"><i style="background:${COL[s]}"></i>${esc(s)}</button>`).join('');
+$('sec').innerHTML='<option value="">All sectors</option>'+Object.keys(sc).sort((p,q)=>sc[q]-sc[p]).map(s=>`<option>${esc(s)}</option>`).join('');
+const kinds=new Set();
+const match=x=>{const q=$('q').value.trim().toLowerCase(),a=$('area').value,s=$('sec').value;
+  return (!a||x.a===a)&&(!s||x.sec===s)&&[...kinds].every(k=>KIND[k](x.e))&&(!q||q.split(/\s+/).every(t=>x.hay.includes(t)))};
 
-const match=x=>{const q=$('q').value.trim().toLowerCase(),a=$('area').value,k=$('kind').value;
-  return on.has(x.sec)&&(!a||x.a===a)&&(!k||KIND[k](x.e))&&(!q||x.n.toLowerCase().includes(q)||x.b.toLowerCase().includes(q)||(x.e?.d||'').toLowerCase().includes(q))};
+// ---------- canvas city ----------
+const cv=$('city'),ctx=cv.getContext('2d');
+const TW=34,TH=17,M=.14;              // tile width/height in world px, block inset
+const view={x:0,y:0,s:1};let W=0,H=0,dpr=1;
+const iso=(x,y,z)=>[(x-y)*TW/2,(x+y)*TH/2-z];
+const scr=([X,Y])=>[view.x+X*view.s,view.y+Y*view.s];
+const PAL={hire:['#3dffb0','#1c9c72','#106247'],fund:['#ff4fd8','#b2339c','#6e1f60'],base:['#8a7dff','#4f43b8','#2f2879'],sel:['#ffd166','#cf9a31','#8c6519'],off:['#2a1f45','#1e1633','#150f25']};
+let sel=null,hov=null,stat=new Map(),polys=[];
+const hgt=n=>n?10+Math.min(230,Math.sqrt(n)*26):3;
+blds.forEach(b=>{b.h=0;b.th=0});
+function resize(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;draw()}
+function fit(anim){
+  const xs=blds.map(b=>iso(b.gx+.5,b.gy+.5,0));
+  const [x0,x1]=[Math.min(...xs.map(p=>p[0])),Math.max(...xs.map(p=>p[0]))],[y0,y1]=[Math.min(...xs.map(p=>p[1]))-160,Math.max(...xs.map(p=>p[1]))];
+  const top=W>860?90:80,bot=W>860?20:H*.4,lft=W>860?370:20,s=Math.min((W-lft-40)/(x1-x0),(H-top-bot)/(y1-y0),2.2);
+  go({s,x:lft+(W-lft)/2-(x0+x1)/2*s,y:top+(H-top-bot)/2-(y0+y1)/2*s},anim)}
+let anim=null;
+function go(t,a){if(!a||matchMedia('(prefers-reduced-motion: reduce)').matches){Object.assign(view,t);draw();return}
+  const f={...view},t0=performance.now();anim=t;
+  const step=now=>{if(anim!==t)return;const k=Math.min(1,(now-t0)/650),e=1-Math.pow(1-k,3);
+    view.x=f.x+(t.x-f.x)*e;view.y=f.y+(t.y-f.y)*e;view.s=f.s+(t.s-f.s)*e;draw();if(k<1)requestAnimationFrame(step);else anim=null};
+  requestAnimationFrame(step)}
+// heights ease toward their targets after a filter change
+let growing=false;
+function grow(){if(growing)return;growing=true;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step=()=>{let moving=false;blds.forEach(b=>{const d=b.th-b.h;if(Math.abs(d)>.5&&!reduce){b.h+=d*.18;moving=true}else b.h=b.th});draw();
+    if(moving)requestAnimationFrame(step);else growing=false};requestAnimationFrame(step)}
+const hash=(a,b)=>{let h=(a*73856093)^(b*19349663);h=(h^(h>>>13))*1274126177;return ((h^(h>>>16))>>>0)/4294967296};
+function poly(pts,fill){ctx.beginPath();pts.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill()}
+function draw(){
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);polys=[];
+  const P=(x,y,z)=>scr(iso(x,y,z));
+  // ground: one tile per building cell, plus a faint grid around
+  ctx.lineWidth=1;
+  blds.forEach(b=>{const g=[P(b.gx-.1,b.gy-.1,0),P(b.gx+1.1,b.gy-.1,0),P(b.gx+1.1,b.gy+1.1,0),P(b.gx-.1,b.gy+1.1,0)];
+    poly(g,b.i===sel?'rgba(255,209,102,.22)':'rgba(255,79,216,.07)');ctx.strokeStyle='rgba(255,79,216,.18)';ctx.stroke()});
+  // district names on the ground
+  if(view.s<2.4){ctx.textAlign='center';ctx.font=`700 ${Math.max(10,Math.min(15,11*view.s))}px JetBrains Mono, monospace`;
+    for(const [n,d] of Object.entries(districts)){if(d.k<2)continue;const [x,y]=P(d.x/d.k+.5,d.y/d.k+.5,0);
+      ctx.fillStyle='rgba(255,180,240,.38)';ctx.fillText(n.toUpperCase(),x,y+26*view.s)}}
+  // blocks back to front
+  const order=blds.slice().sort((p,q)=>(p.gx+p.gy)-(q.gx+q.gy)||p.gx-q.gx);
+  for(const b of order){
+    const s=stat.get(b.i)||{n:0},h=b.h,x0=b.gx+M,x1=b.gx+1-M,y0=b.gy+M,y1=b.gy+1-M;
+    const pal=b.i===sel?PAL.sel:!s.n?PAL.off:s.h?PAL.hire:s.f?PAL.fund:PAL.base;
+    const top=[P(x0,y0,h),P(x1,y0,h),P(x1,y1,h),P(x0,y1,h)],rt=[P(x1,y0,0),P(x1,y1,0),P(x1,y1,h),P(x1,y0,h)],lf=[P(x0,y1,0),P(x1,y1,0),P(x1,y1,h),P(x0,y1,h)];
+    poly(lf,pal[1]);poly(rt,pal[2]);
+    // windows: lit share follows how many companies match
+    if(s.n&&view.s>.7){const fl=Math.max(1,Math.floor(h/9)),lit=Math.min(.9,.25+s.n/40);
+      for(let f=0;f<fl;f++)for(let c=0;c<3;c++){const z0=(f+.3)*h/fl,z1=(f+.75)*h/fl,u0=.12+c*.29,u1=u0+.17;
+        const on=hash(b.i*7+c,f)<lit;if(!on)continue;
+        ctx.globalAlpha=b.i===sel?.95:.75;
+        poly([P(x0+(x1-x0)*u0,y1,z0),P(x0+(x1-x0)*u1,y1,z0),P(x0+(x1-x0)*u1,y1,z1),P(x0+(x1-x0)*u0,y1,z1)],'#fff6c9');
+        poly([P(x1,y0+(y1-y0)*u0,z0),P(x1,y0+(y1-y0)*u1,z0),P(x1,y0+(y1-y0)*u1,z1),P(x1,y0+(y1-y0)*u0,z1)],'#ffe7a3');
+        ctx.globalAlpha=1}}
+    if(s.n){ctx.shadowColor=pal[0];ctx.shadowBlur=b.i===sel||b.i===hov?26:12}
+    poly(top,b.i===hov&&b.i!==sel?'#ffffff':pal[0]);ctx.shadowBlur=0;
+    polys.push({b,pts:[top,rt,lf]});
+    if(s.n&&(b.i===sel||b.i===hov||(view.s>1.5&&s.n>=8)||(view.s>2.6))){const [lx,ly]=P(b.gx+.5,b.gy+.5,h);
+      ctx.font=`600 ${b.i===sel?13:11}px Inter, sans-serif`;ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(13,6,32,.9)';
+      const t=`${short(b)} · ${s.n}`;ctx.strokeText(t,lx,ly-10);ctx.fillStyle=b.i===sel?'#ffd166':'#f3eaff';ctx.fillText(t,lx,ly-10)}
+  }
+}
+const inside=(pts,x,y)=>{let c=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
+const hit=(x,y)=>{for(let k=polys.length-1;k>=0;k--)if(polys[k].pts.some(p=>inside(p,x,y)))return polys[k].b;return null};
 
-// ---------- map ----------
-const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',center:[77.63,12.955],zoom:11.9,pitch:58,bearing:-18,maxPitch:78,attributionControl:{compact:true}});
-map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right');
-
-const ring=(lat,lng,r)=>{const p=[];for(let k=0;k<=40;k++){const t=k/40*2*Math.PI;p.push([lng+r*Math.cos(t)/(111320*Math.cos(lat*Math.PI/180)),lat+r*Math.sin(t)/111320])}return [p]};
-let sel=null,hits=new Map();
-const height=n=>n?Math.min(380,60+n*5):6;
-const towers=()=>({type:'FeatureCollection',features:blds.map(b=>{const n=hits.get(b.i)||0;
-  return {type:'Feature',properties:{i:b.i,n,h:height(n),sel:sel===b.i?1:0},geometry:{type:'Polygon',coordinates:ring(b.lat,b.lng,n?Math.min(55,26+Math.sqrt(n)*3):12)}}})});
-const points=()=>({type:'FeatureCollection',features:blds.filter(b=>hits.get(b.i)).map(b=>({type:'Feature',properties:{label:`${short(b)} · ${hits.get(b.i)}`},geometry:{type:'Point',coordinates:[b.lng,b.lat]}}))});
-
-map.on('load',()=>{
-  const st=map.getStyle(),vec=Object.keys(st.sources).find(k=>st.sources[k].type==='vector');
-  const labelBefore=st.layers.find(l=>l.type==='symbol')?.id;
-  // the real city: OpenStreetMap building footprints extruded to their heights
-  if(map.getLayer('building'))map.setLayoutProperty('building','visibility','none');
-  map.addLayer({id:'city-3d',type:'fill-extrusion',source:vec,'source-layer':'building',minzoom:12.5,
-    paint:{'fill-extrusion-color':['interpolate',['linear'],['coalesce',['get','render_height'],8],0,'#0f1d17',40,'#172b22',120,'#203f30'],
-      'fill-extrusion-height':['interpolate',['linear'],['zoom'],12.5,0,14,['coalesce',['get','render_height'],8]],
-      'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.9}},labelBefore);
-  map.addSource('towers',{type:'geojson',data:towers()});
-  map.addLayer({id:'glow',type:'circle',source:'towers',paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,6,16,40],'circle-color':['case',['==',['get','sel'],1],'#ffd166','#00e08a'],'circle-opacity':['case',['>',['get','n'],0],.12,0],'circle-blur':1}});
-  map.addLayer({id:'towers',type:'fill-extrusion',source:'towers',
-    paint:{'fill-extrusion-color':['case',['==',['get','sel'],1],'#ffd166',['interpolate',['linear'],['get','n'],0,'#24332c',1,'#0b8a57',20,'#00e08a',80,'#7dffc8']],
-      'fill-extrusion-height':['get','h'],'fill-extrusion-base':0,'fill-extrusion-opacity':.88,'fill-extrusion-vertical-gradient':true}});
-  map.addSource('pts',{type:'geojson',data:points()});
-  map.addLayer({id:'labels',type:'symbol',source:'pts',minzoom:13.2,layout:{'text-field':['get','label'],'text-font':['Noto Sans Regular'],'text-size':12,'text-offset':[0,-1.2],'text-anchor':'bottom'},
-    paint:{'text-color':'#d8ffe9','text-halo-color':'#03130b','text-halo-width':1.6}});
-  const tip=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:12});
-  map.on('mousemove','towers',ev=>{const p=ev.features[0].properties;if(!p.n){tip.remove();return}map.getCanvas().style.cursor='pointer';
-    const b=blds[p.i];tip.setLngLat(ev.lngLat).setHTML(`<b>${esc(b.name)}</b><br>${p.n} companies · ${esc(b.a)}`).addTo(map)});
-  map.on('mouseleave','towers',()=>{map.getCanvas().style.cursor='';tip.remove()});
-  map.on('click','towers',ev=>{const p=ev.features[0].properties;if(p.n)enter(p.i)});
-  apply();orbit();hideLoading();
-});
-const hideLoading=()=>{const l=$('loading');if(!l)return;l.style.opacity=0;setTimeout(()=>l.remove(),700)};
-setTimeout(hideLoading,6000);
-
-// slow orbit until the viewer touches the map
-let spinning=true;
-function orbit(){if(!spinning||matchMedia('(prefers-reduced-motion: reduce)').matches)return;map.rotateTo(map.getBearing()+40,{duration:30000,easing:t=>t})}
-map.on('moveend',()=>{if(spinning&&sel===null)orbit()});
-['mousedown','touchstart','wheel'].forEach(e=>map.getCanvas().addEventListener(e,()=>{spinning=false;map.stop()},{passive:true}));
+// pan / zoom / click
+const pts=new Map();let moved=0,pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;anim=null;
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+cv.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId)){const b=hit(e.clientX,e.clientY),s=b&&stat.get(b.i);const nh=s&&s.n?b.i:null;
+    cv.classList.toggle('hov',nh!==null);const t=$('tip');
+    if(nh!==null){t.style.display='block';t.style.left=Math.min(W-270,e.clientX+14)+'px';t.style.top=e.clientY+14+'px';
+      t.innerHTML=`<b>${esc(short(b))}</b>${s.n} companies · ${s.h} hiring · ${s.f} funded<br><span style="color:var(--mute)">${esc(b.a)}</span>`}else t.style.display='none';
+    if(nh!==hov){hov=nh;draw()}return}
+  const [px,py]=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt((a[0]+b[0])/2,(a[1]+b[1])/2,d/pinch);pinch=d;moved=99;return}
+  moved+=Math.abs(e.clientX-px)+Math.abs(e.clientY-py);if(moved>4){cv.classList.add('drag');view.x+=e.clientX-px;view.y+=e.clientY-py;draw()}});
+const up=e=>{if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);cv.classList.remove('drag');
+  if(moved<=4&&!pts.size){const b=hit(e.clientX,e.clientY);if(b&&(stat.get(b.i)||{}).n)enter(b.i);else if(!b&&sel!==null)leave()}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerleave',()=>{if(hov!==null){hov=null;draw()}$('tip').style.display='none'});
+function zoomAt(x,y,k){const s=Math.max(.35,Math.min(6,view.s*k));k=s/view.s;view.x=x-(x-view.x)*k;view.y=y-(y-view.y)*k;view.s=s;draw()}
+cv.addEventListener('wheel',e=>{e.preventDefault();anim=null;zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*.0015))},{passive:false});
+$('zin').onclick=()=>zoomAt(W/2,H/2,1.35);$('zout').onclick=()=>zoomAt(W/2,H/2,1/1.35);$('zfit').onclick=()=>fit(true);
+addEventListener('resize',resize);
 
 // ---------- list + filters ----------
-let shown=[],lim=120;
+let shown=[],lim=100;
 function apply(){
-  shown=co.filter(match);hits=new Map();shown.forEach(x=>{const b=B.get(x.b);hits.set(b.i,(hits.get(b.i)||0)+1)});
-  if(map.getSource('towers')){map.getSource('towers').setData(towers());map.getSource('pts').setData(points())}
-  shown.sort((p,q)=>score(q)-score(p)||p.n.localeCompare(q.n));lim=120;
-  $('count').textContent=`${shown.length.toLocaleString('en-IN')} companies in ${hits.size} buildings`;
+  shown=co.filter(match);stat=new Map();
+  shown.forEach(x=>{const b=B.get(x.b),s=stat.get(b.i)||{n:0,h:0,f:0};s.n++;if(KIND.hiring(x.e))s.h++;if(KIND.funded(x.e))s.f++;stat.set(b.i,s)});
+  blds.forEach(b=>b.th=hgt((stat.get(b.i)||{}).n||0));grow();
+  shown.sort((p,q)=>score(q)-score(p)||p.n.localeCompare(q.n));lim=100;
+  $('count').textContent=`${shown.length.toLocaleString('en-IN')} COMPANIES · ${stat.size} BUILDINGS`;
   renderList();if(sel!==null)renderInside();
 }
-const tags=x=>`${x.e&&x.e.j==='yes'?'<span class="tag">hiring</span>':''}${x.e&&FUND.includes(x.e.f)?`<span class="tag g">${esc(STAGE[x.e.f])}</span>`:''}${x.w?'<span class="tag w">web</span>':''}`;
+const tags=x=>`${KIND.hiring(x.e)?'<span class="tag h">HIRING</span>':''}${KIND.funded(x.e)?`<span class="tag f">${esc(STAGE[x.e.f])}</span>`:''}${x.w?'<span class="tag w">REG</span>':''}`;
 function renderList(){
-  $('list').innerHTML=shown.slice(0,lim).map(x=>`<div class="it" data-i="${x.i}"><b>${esc(x.n)}${tags(x)}</b><small>${esc(x.e?.d||x.cat||x.sec)}</small><small>${esc(short(B.get(x.b)))} · ${esc(x.a)}</small></div>`).join('')+(shown.length>lim?'<button class="more" id="more">Show more</button>':'');
-  const m=$('more');if(m)m.onclick=()=>{lim+=120;renderList()};
+  $('list').innerHTML=shown.slice(0,lim).map(x=>`<div class="it" tabindex="0" data-i="${x.i}"><b>${esc(title(x))}${tags(x)}</b>${x.brand?`<small>${esc(x.n)}</small>`:''}<small>${esc(x.e?.d||x.cat||x.sec)}</small><small>${esc(short(B.get(x.b)))} · ${esc(x.a)}</small></div>`).join('')+(shown.length>lim?'<button class="more" id="more">SHOW MORE</button>':'');
+  const m=$('more');if(m)m.onclick=()=>{lim+=100;renderList()};
 }
-$('list').onclick=e=>{const it=e.target.closest('.it');if(!it)return;const x=co[+it.dataset.i];enter(B.get(x.b).i,x.i)};
-$('chips').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const s=c.dataset.s;
-  if(on.size===Object.keys(sc).length){on.clear();on.add(s)}else on.has(s)?on.delete(s):on.add(s);
-  if(!on.size)Object.keys(sc).forEach(k=>on.add(k));
-  document.querySelectorAll('.chip').forEach(b=>b.classList.toggle('off',!on.has(b.dataset.s)));apply()};
-let tq;$('q').oninput=()=>{clearTimeout(tq);tq=setTimeout(apply,160)};
-$('kind').onchange=apply;
-$('area').onchange=()=>{apply();if(!$('area').value||!shown.length)return;
-  const bb=shown.reduce((m,x)=>[[Math.min(m[0][0],x.lng),Math.min(m[0][1],x.lat)],[Math.max(m[1][0],x.lng),Math.max(m[1][1],x.lat)]],[[180,90],[-180,-90]]);
-  spinning=false;map.fitBounds(bb,{padding:90,pitch:60,maxZoom:16,duration:1800})};
+const openIt=e=>{const it=e.target.closest('.it');if(!it)return;const x=co[+it.dataset.i];enter(B.get(x.b).i,x.i)};
+$('list').onclick=openIt;$('list').onkeydown=e=>{if(e.key==='Enter')openIt(e)};
+$('tgl').onclick=()=>{const m=$('side').classList.toggle('min');$('tgl').textContent=m?'SHOW':'HIDE'};
+$('kinds').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.k;kinds.has(k)?kinds.delete(k):kinds.add(k);c.classList.toggle('on',kinds.has(k));apply()};
+let tq;$('q').oninput=()=>{clearTimeout(tq);tq=setTimeout(apply,150)};
+$('sec').onchange=apply;$('area').onchange=apply;
 
 // ---------- inside a building ----------
-let rot=-38,pick=null;
+let pick=null;
 function enter(bi,ci){
-  sel=bi;spinning=false;pick=ci??null;const b=blds[bi];
-  map.getSource('towers').setData(towers());
-  const wide=innerWidth>860;
-  map.flyTo({center:[b.lng,b.lat],zoom:17.3,pitch:66,bearing:map.getBearing()+30,duration:2400,essential:true,offset:[wide?-60:0,wide?0:140]});
+  sel=bi;pick=ci??null;const b=blds[bi];document.body.classList.add('open');
+  const [X,Y]=iso(b.gx+.5,b.gy+.5,b.th/2),s=Math.max(view.s,2.4),wide=W>860;
+  go({s,x:(wide?(W-440)/2:W/2)-X*s,y:(wide?H/2+40:H*.22)-Y*s},true);
   $('inside').classList.add('on');renderInside();
   if(pick!==null)showCard(co[pick]);else $('card').classList.remove('on');
 }
-function leave(){sel=null;pick=null;$('inside').classList.remove('on');map.getSource('towers').setData(towers());map.easeTo({zoom:13.5,pitch:55,duration:1400})}
+function leave(){sel=null;pick=null;document.body.classList.remove('open');$('inside').classList.remove('on');draw()}
 $('close').onclick=leave;addEventListener('keydown',e=>{if(e.key==='Escape'&&sel!==null)leave()});
-
 function renderInside(){
   const b=blds[sel],all=b.list,vis=new Set(all.filter(match).map(x=>x.i));
   $('bName').textContent=short(b);
-  $('bMeta').textContent=`${b.a} · ${all.length} companies · ${all.filter(x=>x.c).length} confirmed inside · ${all.filter(x=>x.w).length} registered here`;
+  $('bMeta').textContent=`${b.name.length>34?b.name.slice(0,80)+' · ':''}${b.a} · ${all.length} companies · ${all.filter(x=>x.c).length} on Maps inside · ${all.filter(x=>x.w).length} registered here`;
   const k=f=>all.filter(x=>f(x.e)).length;
-  $('bKpi').innerHTML=[['startups',k(KIND.startup)],['funded',k(KIND.funded)],['hiring',k(KIND.hiring)],['MNC offices',k(KIND.mnc)]].filter(v=>v[1]).map(([l,v])=>`<span><b>${v}</b> ${l}</span>`).join('');
-  // the tower: each company is an office, hiring and funded ones on the lower floors
-  const per=all.length>60?9:all.length>20?6:4,cols=per===4?2:3,floors=Math.ceil(all.length/per);
-  const gap=Math.max(9,Math.min(30,240/floors)),w=cols*34+10;
-  let h='';
-  for(let f=0;f<floors;f++){
-    const rooms=all.slice(f*per,f*per+per),lit=rooms.some(x=>x.i===pick);
-    h+=`<div class="floor${lit?' lit':''}" style="grid-template-columns:repeat(${cols},30px);transform:translate(-50%,-50%) translateZ(${f*gap}px)">${rooms.map(x=>`<div class="room${vis.has(x.i)?'':' dim'}${x.i===pick?' sel':''}" data-i="${x.i}" title="${esc(x.n)}" style="background:${COL[x.sec]};color:${COL[x.sec]}"></div>`).join('')}</div>`;
-    if(f%Math.max(1,Math.round(floors/8))===0)h+=`<div class="fl" style="transform:translate(${w/2+8}px,-50%) translateZ(${f*gap}px)">${f?f+'F':'G'}</div>`;
-  }
-  const t=$('tower');t.innerHTML=h;t.dataset.lift=floors*gap/2;t.dataset.k=Math.min(2,Math.max(.8,200/Math.max(floors*gap,w)));spin();
-  $('rooms').innerHTML=all.map((x,j)=>`<div class="it" data-i="${x.i}" style="${vis.has(x.i)?'':'opacity:.45'}"><b>${esc(x.n)}${tags(x)}</b><small>${Math.floor(j/per)?Math.floor(j/per)+'F':'Ground'} · ${esc(x.e?.d||x.cat||x.sec)}</small></div>`).join('');
+  $('bKpi').innerHTML=[['hiring',k(KIND.hiring)],['funded',k(KIND.funded)],['startups',k(KIND.startup)],['MNC',k(KIND.mnc)]].filter(v=>v[1]).map(([l,v])=>`<span><b>${v}</b> ${l}</span>`).join('');
+  // floors: best companies at the top, 3 doors per floor
+  const per=3,floors=Math.ceil(all.length/per);let h='';
+  for(let f=floors-1;f>=0;f--){const rooms=all.slice((floors-1-f)*per,(floors-1-f)*per+per);
+    while(rooms.length<per)rooms.push(null);
+    h+=`<div class="fl"><em>${f?f+'F':'G'}</em>${rooms.map(x=>x?`<button class="door${KIND.hiring(x.e)?' h':KIND.funded(x.e)?' f':''}${vis.has(x.i)?'':' dim'}${x.i===pick?' sel':''}" data-i="${x.i}" title="${esc(x.n)}">${esc(title(x))}</button>`:'<span class="door ph"></span>').join('')}</div>`}
+  $('floors').innerHTML=h+'<div class="lobby">LOBBY</div>';
 }
-const spin=()=>{const t=$('tower');t.style.transform=`scale(${t.dataset.k||1}) rotateX(62deg) rotateZ(${rot}deg) translateZ(-${t.dataset.lift||0}px)`};
-const pickRoom=i=>{pick=i;renderInside();showCard(co[i]);$('card').scrollIntoView({block:'nearest',behavior:'smooth'})};
-$('tower').onclick=e=>{const r=e.target.closest('.room');if(r)pickRoom(+r.dataset.i)};
-$('rooms').onclick=e=>{const r=e.target.closest('.it');if(r)pickRoom(+r.dataset.i)};
-{let sx=null;const s=$('scene');
-  s.addEventListener('pointerdown',e=>{if(e.target.closest('.room'))return;sx=e.clientX;s.setPointerCapture(e.pointerId)});
-  s.addEventListener('pointermove',e=>{if(sx===null)return;rot+=(e.clientX-sx)*.4;sx=e.clientX;spin()});
-  s.addEventListener('pointerup',()=>sx=null);}
-
-apply();
+$('floors').onclick=e=>{const d=e.target.closest('.door');if(!d||!d.dataset.i)return;pick=+d.dataset.i;renderInside();showCard(co[pick]);$('body').scrollTo({top:0,behavior:'smooth'})};
 function showCard(x){
-  const e=x.e||{},q=encodeURIComponent(x.n);
+  const e=x.e||{},q=encodeURIComponent(title(x));
   const gm='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.id?x.n:x.n+' Bengaluru')+(x.id?'&query_place_id='+encodeURIComponent(x.id):'');
-  $('card').innerHTML=`<h3>${esc(x.n)}</h3>${e.d?`<p>${esc(e.d)}</p>`:''}
+  $('card').innerHTML=`<h3>${esc(title(x))}</h3>${x.brand?`<div class="m">Legal name: ${esc(x.n)}</div>`:''}${e.d?`<p>${esc(e.d)}</p>`:''}
     <div class="m">${[TYPE[e.t],e.s,STAGE[e.f],e.y&&'founded '+e.y,e.h&&e.h+' people'].filter(Boolean).map(esc).join(' · ')||esc(x.cat||x.sec)}</div>
     ${e.r?`<div class="m">Last round: ${esc(e.r)}</div>`:''}${e.i&&e.i.length?`<div class="m">Investors: ${esc(e.i.join(', '))}</div>`:''}${e.n?`<div class="m">${esc(e.n)}</div>`:''}
     <div class="m">${x.w?'Registered address in this building (public company records)':x.c?'Listed inside this building on Google Maps':'Listed within 60 m of this building'}${e.c==='low'?' · low-confidence research':''}</div>
@@ -276,6 +320,7 @@ function showCard(x){
     </div>`;
   $('card').classList.add('on');
 }
+resize();fit(false);apply();
 }
 </script>
 </body>
