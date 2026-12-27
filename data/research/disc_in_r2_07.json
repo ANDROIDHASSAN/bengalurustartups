@@ -1,0 +1,147 @@
+[
+ {
+  "building": "IndiQube Aura",
+  "address": "\ue934 1st & 2nd Floor, Ibis Hotel, Ibis Bengaluru, IndiQube Aura ,Ibis hotel, 26/1, Hosur Rd, near Central Silk Board Juncti",
+  "lat": "12.9007594",
+  "lng": "77.6321477",
+  "known": [
+   "Finsurge Private Limited",
+   "Hashout Software Technologies Pvt Ltd",
+   "Shilpa Emerald",
+   "TJS Solutions Private Limited",
+   "Veranex"
+  ]
+ },
+ {
+  "building": "IndiQube Celestia",
+  "address": "\ue934 Site No. 19 & 20, IndiQube Celestia",
+  "lat": "12.9251024",
+  "lng": "77.6331217",
+  "known": [
+   "Camden Town Technologies Private Limited",
+   "Estates21 Pvt Ltd",
+   "Exquiro Logix Pvt Ltd",
+   "Mareana Software India Private Limited",
+   "Pragara Sitecraft Private Limited"
+  ]
+ },
+ {
+  "building": "IndiQube Coral",
+  "address": "\ue934",
+  "lat": "12.9675458",
+  "lng": "77.6546388",
+  "known": [
+   "CACHATTO India Pvt Ltd",
+   "Inception R&D Operations Private Limited",
+   "Novamentum Ventures Private Limited",
+   "Paarvision Autonomy Private Limited"
+  ]
+ },
+ {
+  "building": "IndiQube Crystal",
+  "address": "\ue934 Suraksha Properties Municipal, Suraksha Properties Municipal, Indiqube Crystal, 73, Church St \"This co-work space is g",
+  "lat": "12.9747469",
+  "lng": "77.6063144",
+  "known": [
+   "Forward Networks India",
+   "Modelyze Labs AI India",
+   "TAP AI PRIVATE LIMITED",
+   "Terawe Technologies Pvt. Ltd."
+  ]
+ },
+ {
+  "building": "IndiQube ETA",
+  "address": "\ue934 No.38/4, Adjacent to EMC2, Dodanekundi,, Outer Ring Road,",
+  "lat": "12.980944",
+  "lng": "77.69433",
+  "known": [
+   "Anritsu India",
+   "Brain4ce Education Solutions (Edureka)",
+   "Cros NT India Private Limited",
+   "Emmes Services Private Limited",
+   "G7N Semiconductors Pvt. Ltd.",
+   "Omnicomm eClinical Solutions"
+  ]
+ },
+ {
+  "building": "IndiQube Eco",
+  "address": "Campus 32, RMZ Ecoworld Rd",
+  "lat": "12.920873",
+  "lng": "77.687522",
+  "known": [
+   "Astellas Pharma Capability Centre India Private Limited",
+   "Astria Digital Pvt Ltd - Bangalore",
+   "Clinisys (India) Private Limited",
+   "Crane Consulting and Outsourcing Pvt Ltd - CCO Bangalore",
+   "Docusign International India Pvt Ltd",
+   "EPAM Systems Bangalore",
+   "Freshworks Bengaluru",
+   "Livspace Corp Office",
+   "McAfee India",
+   "NAVEX India Private Limited",
+   "Plivo"
+  ]
+ },
+ {
+  "building": "IndiQube Edge",
+  "address": "\ue934 SY, 4, 6/4, Plot NO 571/630, Outer Ring Rd, beside Microsoft Office",
+  "lat": "12.9221877",
+  "lng": "77.6692895",
+  "known": [
+   "Akridata India Private Limited",
+   "Areya Technologies Pvt Ltd",
+   "Bloktrek Technologies Private Limited",
+   "Finnable Technologies Private Limited",
+   "Impetus Electronics Private Limited"
+  ]
+ },
+ {
+  "building": "IndiQube Epsilon",
+  "address": "\ue934 Building, No, Amar Jyothi HBCS Layout, Civil Area, 57 to 82, 100 Feet Rd",
+  "lat": "12.9564822",
+  "lng": "77.6417022",
+  "known": [
+   "Aghreni Technologies Pvt. Ltd",
+   "AliveNow",
+   "MGI Distribution Private Limited",
+   "Movado Group Private Limited",
+   "Progility Technologies Pvt ltd",
+   "Sayre Therapeutics Pvt Ltd",
+   "Suguna Foods Private Limited | Delfrez Office",
+   "Zeotap India Private Limited"
+  ]
+ },
+ {
+  "building": "IndiQube Grandeur",
+  "address": "\ue934 14, Walton Rd",
+  "lat": "12.9725381",
+  "lng": "77.5983415",
+  "known": [
+   "Ace Turtle Brands Private Limited",
+   "BigFix Software (India) Private Limited",
+   "Esri India Technologies Pvt. Ltd.",
+   "IBUS Technologies Private Limited",
+   "IBUS Virtual Network Services Private Limited",
+   "Keus Experience Center - Bangalore",
+   "Toyota Tsusho Insurance Broker India Private Limited",
+   "Unidata Analysis Systems Private Limited",
+   "Vaishnavi Group"
+  ]
+ },
+ {
+  "building": "IndiQube Helios",
+  "address": "\ue934 Helios Business Park, New Horizon College Bus Stop, Service Rd",
+  "lat": "12.9388206",
+  "lng": "77.6904028",
+  "known": [
+   "Aptos India Private Limited",
+   "BBC International Company",
+   "BLE Renewables 103 Private Limited (Blue Leaf Energy)",
+   "Granicus Technologies India Private Limited",
+   "Grid Dynamics Pvt LTD Bangalore",
+   "Ninjacart Private Limited",
+   "Ninjacart Services Private Limited",
+   "Poppulo"
+  ]
+ }
+]

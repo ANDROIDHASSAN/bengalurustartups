@@ -1,0 +1,145 @@
+[
+ {
+  "building": "IndiQube Hexa",
+  "address": "\ue934 Site N0, 218/A & 191",
+  "lat": "12.9143575",
+  "lng": "77.6351756",
+  "known": [
+   "Amitoje India Bangalore",
+   "Aoire Business Consultants Private Limited",
+   "Fingent Technology",
+   "Hutech Solutions - Global Product Engineering and AI Solutions Company",
+   "Inkoop",
+   "NexSemi Systems Pvt Ltd",
+   "Pulp Creatives"
+  ]
+ },
+ {
+  "building": "IndiQube Infinia",
+  "address": "\ue934 IndiQube Infinia, 57, 100 Feet Rd",
+  "lat": "12.9249214",
+  "lng": "77.6197371",
+  "known": [
+   "Crisis24 Solutions Private Limited",
+   "Inito Health Tech Private Limited",
+   "Yashas Construction Company"
+  ]
+ },
+ {
+  "building": "IndiQube Lakeside",
+  "address": "\ue934 Sri Venkateswara tower, Outer Ring Rd",
+  "lat": "12.9239628",
+  "lng": "77.6715735",
+  "known": [
+   "Finnable Credit Private Limited",
+   "Finnable Technologies Private Limited",
+   "Fivetran India Private Limited",
+   "Genpact",
+   "Incedo Inc",
+   "Kemsys Technologies Private Limited",
+   "Observe.AI"
+  ]
+ },
+ {
+  "building": "IndiQube Landmark",
+  "address": "Business center",
+  "lat": "12.9383056",
+  "lng": "77.631428",
+  "known": [
+   "CPJ Telemedia",
+   "CorpAcademia iTechnovations Pvt. Ltd.",
+   "Khykha Primex",
+   "Nixie",
+   "Sunstream Global Technologies"
+  ]
+ },
+ {
+  "building": "IndiQube Lexington Tower",
+  "address": "\ue934 Indiquebe, Lexington Towers, Tavarekere Main Rd",
+  "lat": "12.9306629",
+  "lng": "77.6102744",
+  "known": [
+   "BSwift",
+   "Calpion Software Technologies Private Limited",
+   "Dibber Global Capability Centre Private Limited",
+   "Kisetsu Saison Finance (India) Private Limited (Credit Saison India)",
+   "Mareana",
+   "Nuron Communications Private Limited",
+   "Nuron Networks India Private Limited",
+   "Sense HQ (Bengaluru)",
+   "Skillate Laboratories Private Limited"
+  ]
+ },
+ {
+  "building": "IndiQube Logos",
+  "address": "\ue934 206, Mahatma Gandhi Rd",
+  "lat": "12.9725821",
+  "lng": "77.6177274",
+  "known": [
+   "Flexera Software India LLP",
+   "Syncron Software India Private Limited",
+   "phData Solutions Private Limited"
+  ]
+ },
+ {
+  "building": "IndiQube Marriott The Courtyard",
+  "address": "\ue934 2, 55, Outer Ring Rd",
+  "lat": "13.0426084",
+  "lng": "77.6094509",
+  "known": [
+   "Binary Fountain Solutions India Pvt. Ltd.",
+   "Centillion Research Private Limited",
+   "Cerner Healthcare Sales India Private Limited",
+   "Hugo Edge Solutions Private Limited",
+   "Present Infra Private Limited",
+   "Repligen India Private Limited",
+   "Trishul Buildtech & Infrastructures Private Limited",
+   "new year parties in bengaluru | Courtyard by Marriott Bengaluru Hebbal"
+  ]
+ },
+ {
+  "building": "IndiQube Miniforest",
+  "address": "\ue934 WH4X+WW2, 1st Main Rd",
+  "lat": "12.9073316",
+  "lng": "77.5996453",
+  "known": [
+   "Classroots Learning Innovations Private Limited",
+   "Moslogi Technologies Private Limited",
+   "Nemetschek India Private Limited",
+   "Probe Information Services Private Limited (Probe42)"
+  ]
+ },
+ {
+  "building": "IndiQube Octagon",
+  "address": "\ue934 4th Block, 643, 80 Feet Rd, opp. Swathi Maharaja Hotel",
+  "lat": "12.9339664",
+  "lng": "77.6300174",
+  "known": [
+   "20HiGH - TMS",
+   "GM Telecommunication Private Limited",
+   "GXC India Technologies Private Limited",
+   "Ikyam Solutions Pvt. Ltd | SAP Business One Partner | SAP S/4 HANA Implementation | SAP GOLD PARTNER- Bangalore",
+   "Intentive Technologies Private Limited",
+   "Metaforms AI HQ (previously workhack)",
+   "Obeya Elan \u0c92\u0cac\u0cc6\u0caf \u0c8e\u0cb2\u0cbe\u0ca8\u0ccd",
+   "Quampetence",
+   "Seedeyas Innovations Private Limited",
+   "Velrush Business Networks Private Limited"
+  ]
+ },
+ {
+  "building": "IndiQube Omega",
+  "address": "\ue934 No.7/2, Old, 78 New, Maruthi Emerald XP58+VMF Graphite India Main Rd, ITPL Main Rd",
+  "lat": "12.9598183",
+  "lng": "77.7166237",
+  "known": [
+   "Cognizer India Pvt. Ltd.",
+   "Excelmax Technologies Pvt. Ltd",
+   "Humpywells",
+   "Maruthi Emerald",
+   "Privafy Inc (Formerly Lightplane Technologies)",
+   "Sensel Telematics Pvt Ltd - Bangalore",
+   "Upedge technologies private limited"
+  ]
+ }
+]

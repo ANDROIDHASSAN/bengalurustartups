@@ -1,0 +1,146 @@
+[
+ {
+  "building": "Table Space Bren Optimus - Enterprise Managed Office Space in Bren Optimus, Koramangala, Bengaluru",
+  "address": "\ue934 8/2, Ground Floor, Bren Optimus, Dr. M.H, Marigowda Rd",
+  "lat": "12.9369034",
+  "lng": "77.6067499",
+  "known": [
+   "Api International Capability Centre Private Limited",
+   "Bren Optimus",
+   "Brillio",
+   "Chubb Systems Private Limited",
+   "FirstApex Insurance Systems",
+   "Securelyshare Software Private Limited",
+   "Testsigma",
+   "Total eBiz Solutions",
+   "Zenefits Technologies India Private Limited",
+   "Zscaler Softech India Private Limited"
+  ]
+ },
+ {
+  "building": "Table Space Embassy Golf Links - Enterprise Managed Office Space, Indiranagar, Bangalore",
+  "address": "1st floor, Pebble Beach, Intermediate Ring Rd, Embassy Golf Links Business Park, Challaghatta",
+  "lat": "12.9529155",
+  "lng": "77.6433473",
+  "known": [
+   "KPMG Bangalore"
+  ]
+ },
+ {
+  "building": "Table Space Embassy Onyx - Enterprise Managed Office Space, Outer Ring Road, Bangalore",
+  "address": "8th floor, Embassy Onyx, Embassy TechVillage, Outer Ring Rd",
+  "lat": "12.9301578",
+  "lng": "77.6915479",
+  "known": [
+   "ANZ, ABG, Hibiscus, Embassy TechVillage",
+   "CabBazar",
+   "Otis Global Services Center Private Limited",
+   "Primesource Consulting LLP",
+   "Raghu Nath Rai and Co, Chartered Accountants",
+   "SAPCENT TECHNOLOGIES Pvt Ltd",
+   "Tulirr"
+  ]
+ },
+ {
+  "building": "Table Space Godrej Center Indiranagar - Enterprise Managed Office Space, Indiranagar, Bengaluru",
+  "address": "Godrej, Floors, 2 & 5, Old Madras Rd",
+  "lat": "12.9874073",
+  "lng": "77.6472417",
+  "known": [
+   "Assembly Global",
+   "Godrej Properties Limited",
+   "Industrial Scientific Corporation",
+   "Murata Electronics Bangalore",
+   "RingCentral Innovation(India) Pvt. ltd.",
+   "Tecnotree Convergence Private Limited",
+   "Tektronix India Pvt. Ltd.",
+   "YML/ Code And Theory"
+  ]
+ },
+ {
+  "building": "Table Space Gopalan Fortune City- Enterprise Managed Office Space in Mahadevapura, Bengaluru",
+  "address": "6, Chinappa Layout, Laxmi Sagar Layout, Mahadevapura, Bengaluru, Karnataka-48",
+  "lat": "12.9828482",
+  "lng": "77.6896089",
+  "known": [
+   "Aarki Labs Private Limited",
+   "Celonis India Private Limited",
+   "Kong Software and Business Services India Private Limited",
+   "Samsara Technologies India Private Limited",
+   "Skillz India Platform Private Limited",
+   "ZoomInfo Bengaluru",
+   "eProductivity Software (EPS), Prod Software India Pvt Ltd"
+  ]
+ },
+ {
+  "building": "Table Space MFAR 2B",
+  "address": "Corporate office \ue934 MFAR 2B, BLOCK-P, MANYATA TECH PARK-1, 560045",
+  "lat": "13.0436099",
+  "lng": "77.6215886",
+  "known": [
+   "Evoke Technologies",
+   "HiLabs India Pvt Ltd.",
+   "Nexer Private Limited"
+  ]
+ },
+ {
+  "building": "Table Space MFAR 2B Embassy Manyata Business Park - Enterprise Managed Office Space, Outer Ring Road, Bangalore",
+  "address": "Silver Fir, 6 Floors, Dada Mastan Layout",
+  "lat": "13.0472413",
+  "lng": "77.6186065",
+  "known": [
+   "Epiroc Mining India Private Limited",
+   "Netscout",
+   "Nexer Enterprise Applications Private Limited",
+   "Nexer Private Limited",
+   "Nokia L5 Manyata Tech Park"
+  ]
+ },
+ {
+  "building": "Table Space Prestige Tech Park (Valence) - Enterprise Managed Office Space, Outer Ring Road, Bangalore",
+  "address": "2nd floor, VALENCE BLOCK, Prestige Trade Park, 3, Marathahalli - Sarjapur Outer Ring Rd",
+  "lat": "12.940037",
+  "lng": "77.6894904",
+  "known": [
+   "Lycadigital Private Limited",
+   "Murren Consulting Private Limited",
+   "Sequoia",
+   "Technacle IT Services Pvt Ltd",
+   "Tradelab Technologies Private Limited"
+  ]
+ },
+ {
+  "building": "Table Space Prestige Tech Park Etamin - Enterprise Managed Office Space, Whitefield, Bengaluru",
+  "address": "floor 3, ETAMIN BLOCK, PRESTIGE TECH PARK, Exora Etamin, 9, Hobli",
+  "lat": "12.943699",
+  "lng": "77.6910321",
+  "known": [
+   "Amadeus Software Labs India Private Limited",
+   "LX Semicon Bengaluru Branch Office",
+   "Metaplore Solutions Private Limited"
+  ]
+ },
+ {
+  "building": "Table Space SJR PrimeCo Union City - Premium Enterprise Managed Office Space in Bannerghatta, Bangalore",
+  "address": "6th floor, SJR Union City, ITPL Main Rd",
+  "lat": "12.9890674",
+  "lng": "77.7326973",
+  "known": [
+   "Apple Operations India",
+   "BPM India Pvt. Ltd.",
+   "BorgWarner India Technical Center",
+   "Chubb Business Services India Private Limited",
+   "Ellucian Higher Education Systems",
+   "Epicor Software India",
+   "Globant",
+   "Josh Software Pvt. Ltd",
+   "Marlabs Innovations Private Limited",
+   "Neovia Logistics Services India Private Limited",
+   "Netcracker Technology",
+   "Plum Benefits Insurance Brokers Private Limited (Plum)",
+   "Q2 Software",
+   "Raja Union City",
+   "Standish Management Tax Services India Private Limited"
+  ]
+ }
+]

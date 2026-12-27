@@ -1,0 +1,146 @@
+[
+ {
+  "building": "Awfis Prestige DotCom",
+  "address": "Office space rental agency 16/2, Residency Rd",
+  "lat": "12.9685326",
+  "lng": "77.6009842",
+  "known": [
+   "AIE Software India Pvt Ltd",
+   "Body Cupid Private Limited",
+   "Greenway Health India Private Limited",
+   "One Identity Technology Systems India",
+   "Quikjet Cargo Airlines Private Limited",
+   "Retisio India",
+   "R\u00f6dl & Partner"
+  ]
+ },
+ {
+  "building": "Awfis Prestige Shantiniketan",
+  "address": "\ue934 10th Floor, TOWER-B, Prestige, ITPL Main Rd1860 258 6633 \"Awfis premier in Shantiniketan is a great place for coworkin",
+  "lat": "12.9914249",
+  "lng": "77.7293581",
+  "known": [
+   "Analytics Quad4 India Pvt Ltd",
+   "Baxter Bengaluru R&D Center",
+   "ExxonMobil Tower B",
+   "In2IT Enterprise Business Services Pvt Ltd",
+   "Mozarc Medical India Private Limited",
+   "NL Transportation pvt ltd",
+   "Team Computers",
+   "Zensar Technologies Ltd"
+  ]
+ },
+ {
+  "building": "Awfis Prestige Shantiniketan 3",
+  "address": "3rd Floor, Crescent 4, ITPL Main Rd",
+  "lat": "12.9899192",
+  "lng": "77.7309438",
+  "known": [
+   "Credit Suisse",
+   "ExxonMobil Company India Pvt. Ltd.",
+   "FYLLO - Company registration in Bangalore",
+   "Hexaware Technologies Limited",
+   "Indus Edutrain Private Limited",
+   "Plutus Research Private Limited",
+   "QBurst",
+   "Symphony Talent India Pvt Ltd",
+   "Tata Consultancy Services",
+   "Vantive Healthcare Technologies Pvt. Ltd."
+  ]
+ },
+ {
+  "building": "Awfis Prestige Technology Park 4",
+  "address": "7th Floor, JUPITER BLOCK, PRESTIGE TECH PARK",
+  "lat": "12.9422466",
+  "lng": "77.6950665",
+  "known": [
+   "7Dxperts India Private Limited",
+   "Adria India Solutions Private Limited",
+   "Codilar Technologies Pvt Ltd",
+   "One Identity Technology Systems India Pvt Ltd",
+   "Siemens Industries Software",
+   "Space Machines Company Pvt Ltd",
+   "Syntiant India Business Services Pvt Ltd",
+   "UNO MINDA Global Centre"
+  ]
+ },
+ {
+  "building": "Awfis Residency Square",
+  "address": "\ue934 6, Richmond Rd",
+  "lat": "12.9654991",
+  "lng": "77.6006309",
+  "known": [
+   "idX Corporation - Bangalore, India"
+  ]
+ },
+ {
+  "building": "Awfis Vista Pixel",
+  "address": "\ue934 Awfis, 4th Floor, Vista Pixel, 8/2B and 8, 2nd C Main Rd",
+  "lat": "13.0716417",
+  "lng": "77.593856",
+  "known": [
+   "Apt InfoSoft Private Limited",
+   "Aspire Fintech Private Limited",
+   "IBIND Systems Private Limited",
+   "Logical Farmer LLP",
+   "Quinpro Info Services Private Limited",
+   "Raksham AI",
+   "Shirai Electronics Trading (India) Private Limited",
+   "VACATION VILLAGE",
+   "Vijay Foods Private Limited"
+  ]
+ },
+ {
+  "building": "BHIVE Business Lounge, HSR Sec 2",
+  "address": "703 #703, 22nd A Main Rd",
+  "lat": "12.9091514",
+  "lng": "77.6467201",
+  "known": [
+   "Kavi Crest",
+   "Refrens Internet Pvt Ltd"
+  ]
+ },
+ {
+  "building": "BHIVE Platinum 100ft Road, Indiranagar",
+  "address": "\ue934 271, 6th Main Rd",
+  "lat": "12.9732746",
+  "lng": "77.6407223",
+  "known": [
+   "Bova Technologies Private Limited",
+   "Cervello India Pvt. Ltd.",
+   "Comitas AG (P) Ltd.,",
+   "Czone Software India Pvt. Ltd",
+   "Insomniacs Digital - Real Estate Marketing & Technology Company",
+   "Pingala Software India Pvt Ltd",
+   "TestVagrant Technologies Pvt Ltd",
+   "Wow Labz"
+  ]
+ },
+ {
+  "building": "BHIVE Platinum Address Maker Campus Indiranagar",
+  "address": "North, Old Madras Rd",
+  "lat": "12.9789048",
+  "lng": "77.6295321",
+  "known": [
+   "Cesium India Private Limited",
+   "Zeloite Technologies Private Limited"
+  ]
+ },
+ {
+  "building": "BHIVE Platinum HSR Sector 6",
+  "address": "L-158, 14th Cross Road, 5th Main Rd",
+  "lat": "12.9158139",
+  "lng": "77.631033",
+  "known": [
+   "Divyakavi Tech Private Limited",
+   "JIFFY.ai",
+   "Leapus Technologies Private Limited",
+   "MyIntellify Technologies India Private Limited",
+   "PubScale Pvt Ltd.",
+   "PubScale Tech Pvt Ltd",
+   "Reckonsys Tech Labs Pvt Ltd",
+   "Spry Therapeutics Pvt Ltd",
+   "SuperCMO India Private Limited"
+  ]
+ }
+]

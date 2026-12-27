@@ -1,0 +1,137 @@
+[
+ {
+  "building": "The Cozy Nook Coworking Space",
+  "address": "1st floor, GM Plaza, No. 45, Horamavu Main Rd, near Railway Underpass",
+  "lat": "13.0241334",
+  "lng": "77.6590258",
+  "known": [
+   "Aditya Enterprises",
+   "Crisolite Solutions",
+   "I-BFP Solution"
+  ]
+ },
+ {
+  "building": "The Crux Space \u2014 Coworking & Community for Founders & Consultants",
+  "address": "2nd Floor, 32, 32nd Cross Rd",
+  "lat": "12.9274305",
+  "lng": "77.5788386",
+  "known": [
+   "Arthat AI Technologies Pvt Ltd",
+   "Enrich Water Private Limited",
+   "PIONEER DEVELOPERS",
+   "Rightcon Constructions Pvt Ltd - Premium Construction Contractors",
+   "SKP Fortune",
+   "VIAPROM Technologies Private Limited",
+   "Vehito"
+  ]
+ },
+ {
+  "building": "The Executive Centre - Helios Business Park | Coworking Space, Serviced & Virtual Offices and Workspace",
+  "address": "\ue934 Tower C, Helios Business Park, Level 4, Tower D & Level 6, Tower E & Level 10, 150, Outer Ring Rd",
+  "lat": "12.9367732",
+  "lng": "77.6890145",
+  "known": [
+   "Kalyani TechPark Pvt Ltd."
+  ]
+ },
+ {
+  "building": "The Executive Centre - Kaman Amaryllis",
+  "address": "\ue934 Kaman Amaryllis, Level Ground, No. 139/26-1 New Ward No. 112, Internal Ring Road, Embassy Golf Links Rd",
+  "lat": "12.9545981",
+  "lng": "77.6422778",
+  "known": [
+   "Biomedix Optotechnik & Devices Private Limited",
+   "Qualimatrix Technologies Pvt Ltd"
+  ]
+ },
+ {
+  "building": "The Executive Centre - Mfar Greenheart, Manyata Tech Park | Coworking Space, Serviced & Virtual Offices and Workspace",
+  "address": "\ue934 Level 7, Mfar Greenheart, Outer Ring Rd",
+  "lat": "13.0453994",
+  "lng": "77.6212673",
+  "known": [
+   "Blueprint Technologies Pvt Ltd",
+   "Clovirtual Fashion Private Limited",
+   "DSP Technology India Pvt ltd",
+   "ELYCTIS India Private Limited",
+   "IBX Technologies",
+   "Innohub Technologies Pvt Ltd",
+   "KAK INSTANT SOLUTIONS",
+   "Mavenir Systems Private Limited",
+   "Sakshath Technologies Private Limited",
+   "SigniTeq Services Private Limited",
+   "Utegration India Pvt Ltd",
+   "VAJRA LABS PVT LTD",
+   "\ud835\uddd4\ud835\uddfd\ud835\uddfd\ud835\ude00\ud835\udc0f\ud835\uddf9\ud835\ude02\ud835\ude00\ud835\uddea\ud835\uddf2\ud835\uddef - Mobile App Development Company in Bangalore"
+  ]
+ },
+ {
+  "building": "The Executive Centre - Prestige Technostar",
+  "address": "\ue934 Level 8, Prestige Technostar",
+  "lat": "12.9730686",
+  "lng": "77.7107232",
+  "known": [
+   "Brady Company India Pvt Ltd",
+   "DealerSocket India Private Limited",
+   "Dover India Pvt Ltd",
+   "PM Group",
+   "Prestige Technostar",
+   "Proximus Services Private Limited",
+   "Symplr",
+   "Worldline Global Service Pvt. Ltd (WGS)"
+  ]
+ },
+ {
+  "building": "The Executive Centre - Safina Tower | Serviced & Virtual Office and Workspace",
+  "address": "Level 3&4, XHPR+WJ6 North Tower, 3, Ali Asker Rd",
+  "lat": "12.9869607",
+  "lng": "77.59122",
+  "known": [
+   "AtkinsR\u00e9alis",
+   "Dyson Bangalore IT Capability Center",
+   "Nexthink India",
+   "Office - Atkins",
+   "Onza Financial Services Private Limited",
+   "Safina Towers Private Limited"
+  ]
+ },
+ {
+  "building": "The Executive Centre - The Earth Centre",
+  "address": "Level 2 & 8, Tower A, The Earth Centre, EPIP Zone",
+  "lat": "12.9853457",
+  "lng": "77.7296244",
+  "known": [
+   "Aon Consulting Pvt. Ltd",
+   "DAR Al-Handasah"
+  ]
+ },
+ {
+  "building": "The Founders Office| Virtual Office Space in Bangalore",
+  "address": "Business center 135/1, Dr Rajkumar Rd",
+  "lat": "13.0014265",
+  "lng": "77.5530733",
+  "known": [
+   "ABCMNN Mysuru Private Limited",
+   "Abro Technologies Private Limited",
+   "Anaworks Technologies Private Limited",
+   "Jayakumar",
+   "MERCURIT TECHNOLOGIES PVT LTD",
+   "NXTDOTS Private Limited",
+   "Pneumec",
+   "Pneumec Kontrolls Pvt Ltd",
+   "Shoonyata Cloud Computing Private Limited",
+   "Songline Analytics Private Limited",
+   "Sri Gajanana Trading Company",
+   "Tropical Veneers"
+  ]
+ },
+ {
+  "building": "The Hive - Flexible Workspaces, VR Bengaluru",
+  "address": "\ue934 VR Bengaluru, Level 5, ITPL Main Rd",
+  "lat": "12.9964792",
+  "lng": "77.6956417",
+  "known": [
+   "TVASAN Technologies Private Limited"
+  ]
+ }
+]

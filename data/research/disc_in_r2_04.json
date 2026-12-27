@@ -1,0 +1,140 @@
+[
+ {
+  "building": "COWRKS Bellandur, Ecoworld 4D 10F",
+  "address": "Eco World, 10th Floor, Building, 4D, Outer Ring Rd",
+  "lat": "12.9268005",
+  "lng": "77.6884018",
+  "known": [
+   "HashedIn",
+   "OneHouse India Private Limited",
+   "Versa Networks",
+   "Xactly Technologies India Pvt Ltd"
+  ]
+ },
+ {
+  "building": "COWRKS Bellandur, Ecoworld 6A",
+  "address": "\ue934 Bay Area, Cowrks 6A, Ground Floor, ECOWORLD, 6A, Outer Ring Rd, adjacent to Building",
+  "lat": "12.9202017",
+  "lng": "77.685114",
+  "known": [
+   "Eulogia Infotech",
+   "Op Technologies",
+   "QA InfoTech",
+   "Rsoultek Consulting",
+   "Twilio Technology India Private Limited",
+   "Vaidehi Software Technologies",
+   "Wisebound Technology and Consulting Private Limited"
+  ]
+ },
+ {
+  "building": "COWRKS New Indiranagar, Infinity Tower B",
+  "address": "\ue934 Infinity Tower. 3, Old Madras Road Benniganahalli",
+  "lat": "12.9942867",
+  "lng": "77.6611216",
+  "known": [
+   "Avnet India",
+   "Blackboard India Private Limited (Anthology)",
+   "CIDC Private Limited",
+   "Khoros India R & D Private Limited",
+   "London Stock Exchange Group (LSEG)",
+   "ZipDial Mobile Solutions Private Limited"
+  ]
+ },
+ {
+  "building": "COWRKS Residency Road, Purva Premier",
+  "address": "\ue934 No 135/1, Residency Rd",
+  "lat": "12.9661477",
+  "lng": "77.5991362",
+  "known": [
+   "Computacenter India Private Limited",
+   "Materials Service Complex India",
+   "Meggha Technologies",
+   "Retail Kloud9 Technologies India Private Limited",
+   "Vyshnavi Information Technologies (India) Pvt. Ltd"
+  ]
+ },
+ {
+  "building": "COWRKS Whitefield, NXT Tower 1B",
+  "address": "\ue934 Block 1B, EPIP Industrial Area Whitefield Road, Hobli, near SAP Labs",
+  "lat": "12.9782428",
+  "lng": "77.7132582",
+  "known": [
+   "ATIMI Software (India) Private Limited",
+   "Eigenrisk Business Solutions India Private Limited",
+   "Gadflyzone India Private Limited",
+   "NXT",
+   "Nagarro",
+   "Prudential Technology and Services India Private Limited",
+   "Relentless Platforms Private Limited"
+  ]
+ },
+ {
+  "building": "COWRKS Yelahanka, Northstar",
+  "address": "\ue934 Galleria",
+  "lat": "13.0953109",
+  "lng": "77.595356",
+  "known": [
+   "A2Z Realty Services Private Limited",
+   "Alethea Advisors Private Limited",
+   "Cropnosys (India) Private Limited",
+   "GL-TURBO India Private Limited",
+   "Inceptionmind Technologies",
+   "LS ELECTRIC Co. Ltd.",
+   "Mavenup Technologies Private Limited",
+   "Mikhail Business Solutions (OPC) Private Limited",
+   "TATA ADVANCED SYSTEMS LTD"
+  ]
+ },
+ {
+  "building": "CRE HSR Layout",
+  "address": "2nd Floor, 1, 14th Main Rd",
+  "lat": "12.9164029",
+  "lng": "77.6379952",
+  "known": [
+   "Emante Pathway Private Limited",
+   "Floatr",
+   "REVA.AI India Private Limited",
+   "Shinmei Industry India Private Limited",
+   "Vecton AI"
+  ]
+ },
+ {
+  "building": "CoWork Cafe",
+  "address": "BLOOMINGDALE LAYOUT, 28, and, opp. Leonardo Kitchen, behind Bata Showroom",
+  "lat": "12.908966",
+  "lng": "77.6809856",
+  "known": [
+   "Juntran Technologies (P) Ltd.",
+   "Suyoga Software Solutions Pvt Ltd",
+   "TECHNOBOOST SERVICES PRIVATE LIMITED"
+  ]
+ },
+ {
+  "building": "Cotribe Workspace Office Space",
+  "address": "Shop No 23, 1st Floor, above Panjab national bank, near BDA Complex",
+  "lat": "12.9128601",
+  "lng": "77.6367134",
+  "known": [
+   "Aadhunika - Digital Marketing",
+   "Pre6 (India HQ)",
+   "Thoughtscrest Software Solutions Private Limited"
+  ]
+ },
+ {
+  "building": "Cove Offices | Coworking Space | Private Offices | Bangalore | Whitefield",
+  "address": "\ue934 PHI Tower, Ground Floor, Mobius Tower-1, SJR I PARK, Rd Number 9",
+  "lat": "12.9817106",
+  "lng": "77.7264835",
+  "known": [
+   "Cambridge Integrated Services India Private Limited",
+   "Embitel Technologies - A CARIAD Group Company",
+   "Janes (Jane's Defense India LLP)",
+   "LanceSoft India Private Limited",
+   "NeoSapients Services Private Limited",
+   "SJR I Park",
+   "STP Investment Services India Private Limited",
+   "Sereni Outlet and Tea Store Private Limited",
+   "Sigmoid"
+  ]
+ }
+]

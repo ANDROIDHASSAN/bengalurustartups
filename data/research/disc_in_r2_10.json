@@ -1,0 +1,161 @@
+[
+ {
+  "building": "IndiQube Sunshine",
+  "address": "\ue934 60 Feet Rd",
+  "lat": "12.9362727",
+  "lng": "77.621376",
+  "known": [
+   "CISS SERVICES LIMITED Bangalore",
+   "Enquero Genpact company",
+   "Jai Global Tech",
+   "Omnicell India Private Limited",
+   "Twiclo",
+   "WABB"
+  ]
+ },
+ {
+  "building": "IndiQube Techpoint",
+  "address": "Oasis Centre, 7th floor, 100 Feet Rd, Srinivagilu Main Rd",
+  "lat": "12.9374242",
+  "lng": "77.6275743",
+  "known": [
+   "Fornax Corporate Services Pvt. Ltd.",
+   "Wifi Dabba India Private Limited"
+  ]
+ },
+ {
+  "building": "IndiQube TownHub",
+  "address": "\ue934 100 Feet Rd",
+  "lat": "12.9800956",
+  "lng": "77.6409627",
+  "known": [
+   "Datair Technology Private Limited",
+   "KLoc Technologies Private Limited"
+  ]
+ },
+ {
+  "building": "IndiQube Zeta",
+  "address": "\ue934 Bren Mercury, No.49/5, 52/1, 52/2, 53 & 54 Kailkondrahalli village,, Varthur Hubali, Bangalore East Taluk,, Junction, ",
+  "lat": "12.9144446",
+  "lng": "77.6772968",
+  "known": [
+   "AN BALCONY PEGION SAFETY NETS AND INVISIBLE GRILLS",
+   "Bren Mercury",
+   "Mediline Biotex Pvt Ltd",
+   "NoBroker Technologies Solutions Pvt. Ltd.",
+   "Vapour Brewpub and Diner"
+  ]
+ },
+ {
+  "building": "Innov8 Coworking Space Mantri Bellandur Outer Ring Road",
+  "address": "Outer Ring Rd",
+  "lat": "12.9321405",
+  "lng": "77.6836643",
+  "known": [
+   "ADA Global in India",
+   "Bolna : AI Voice Agents | Automated conversational AI",
+   "Diligent Corporation, India",
+   "Evopharmix Formulations Private Limited",
+   "Matapang Technology (India) Private Limited",
+   "Ownly - Corporate",
+   "Servilo",
+   "Swimlane Digital Pvt Ltd",
+   "Zoopcoder"
+  ]
+ },
+ {
+  "building": "Innov8 Coworking Space in Prestige Tech Park",
+  "address": "11th Floor, Prestige Tech Park, Platina 2, Outer Ring Rd",
+  "lat": "12.9436657",
+  "lng": "77.6959037",
+  "known": [
+   "Aura Energy",
+   "Brandhubify",
+   "ChargeWala Technologies Pvt Ltd",
+   "Chennaya Technologies Pvt Ltd",
+   "Coddle Technologies Pvt. Ltd.",
+   "Fresso Labs",
+   "Halveron International PVT LTD",
+   "IndicStack Consultancy Services",
+   "LogicaTech Software Development Company",
+   "MosChip\u00ae Technologies - Bengaluru",
+   "Snapmint Bangalore Office"
+  ]
+ },
+ {
+  "building": "Qdesq - Coworking Space in Bangalore",
+  "address": "\ue934 LEVEL-8, Tower 1, Umiya Business Bay, Embassy Tech Square Main Rd",
+  "lat": "12.9346535",
+  "lng": "77.6939633",
+  "known": [
+   "Bounteous",
+   "Carmatec - Mobile App Development Company in Bangalore",
+   "DomainEnroll",
+   "Gediez Enterprises LLP",
+   "Hughes Systique Pvt. Ltd",
+   "Keysight Technologies Pvt Ltd",
+   "OneBreath India Private Limited",
+   "StackNous Technologies Pvt. Ltd.",
+   "Swipesumo Technologies Private Limited",
+   "TOSALL INDIA PRIVATE LIMITED",
+   "Umiya Business Bay",
+   "WLABS Nutrition Private Limited",
+   "Yexaa Technologies Pvt Ltd",
+   "taSki Technologies Pvt. Ltd. - Click, Pick, Go!"
+  ]
+ },
+ {
+  "building": "Regus - Bangalore World Trade Centre",
+  "address": "\uf54a 22nd Floor, World Trade Center, 26/1, Dr Rajkumar Rd",
+  "lat": "13.0110063",
+  "lng": "77.5551129",
+  "known": [
+   "Brigade Tetrarch Private Limited",
+   "Dyson at Orion Mall Bengaluru",
+   "Enrission India",
+   "Namyang Global Sourcing",
+   "The Sleep Company Experience Store - Orion Gateway Mall",
+   "Titan World - Brigade Orion Mall, Bengaluru",
+   "VIMAL PAN MASALA",
+   "Venn Managed Services",
+   "WTC Trades & Projects Private Limited",
+   "funding, 2H63+7W6 dalal company"
+  ]
+ },
+ {
+  "building": "Regus - Bangalore, Supreme",
+  "address": "Office space rental agency \uf54a Supreme Overseas Exports Building, Bldg, Krishna Rajendra Rd",
+  "lat": "12.9221",
+  "lng": "77.5738",
+  "known": [
+   "AYM Syntex Limited",
+   "Data Prowess Pvt. Ltd",
+   "Ekutur Pvt Ltd",
+   "NAM Info Private Limited",
+   "Rectrix Technologies Pvt Ltd",
+   "Smart Neta Political Consultant | Canvassing Mobile App | PrePoll Survey Data Analytics | Election Software",
+   "TekChant Solutions LLP",
+   "WinTrans Pvt. Ltd."
+  ]
+ },
+ {
+  "building": "Regus - Bangalore, Tejas Arcade",
+  "address": "Ward No.9, Tejas Arcade, 527/B, Dr Rajkumar Rd",
+  "lat": "13.0075935",
+  "lng": "77.5546121",
+  "known": [
+   "Akeshya",
+   "Asahi India Glass Ltd. - Glass Company in India",
+   "Beta CAE Systems India Private Limited",
+   "Cadence Design Sales (India) Pvt Ltd",
+   "FolkFactor Technologies Private Limited",
+   "Khush Enterprises",
+   "N.V.DATA SYSTEMS",
+   "NAYAGARA TECHNOLOGIES",
+   "Niftrix Technologies",
+   "Olety Construction Company",
+   "PRAGYASHAL CLOUD SOLUTIONS",
+   "Vijayalakshmi enterprise"
+  ]
+ }
+]

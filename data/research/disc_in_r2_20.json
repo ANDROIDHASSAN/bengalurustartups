@@ -1,0 +1,167 @@
+[
+ {
+  "building": "WeWork Manyata Redwood - Coworking & Office Space in Hebbal, Bangalore",
+  "address": "\ue934 9th Floor, BLOCK D3, Manyata Tech Park Rd",
+  "lat": "13.0486372",
+  "lng": "77.6203504",
+  "known": [
+   "Altoura India Pvt Ltd",
+   "CloudMa Solutions",
+   "Ferra Robotics Private Limited",
+   "Lowe's Blue Technology",
+   "Parallel Edutech",
+   "Salvo Software",
+   "TARGET SOURCING SERVICES INDIA PRIVATE LIMITED",
+   "Techwurkz Planetary"
+  ]
+ },
+ {
+  "building": "WeWork Pine Valley - Coworking & Office Space in Domlur, Bangalore",
+  "address": "No reviews 2nd Floor, Embassy Golf Links Business Park, off the Intermediate Ring Road in",
+  "lat": "12.9460114",
+  "lng": "77.6464045",
+  "known": [
+   "Trellix India"
+  ]
+ },
+ {
+  "building": "WeWork Prestige Cube - Coworking & Office Space in Koramangala, Bangalore",
+  "address": "\ue934 Site No. 26 Laskar, Hosur Rd",
+  "lat": "12.936329",
+  "lng": "77.610998",
+  "known": [
+   "BLDX",
+   "Billionsmiles Hospitality Private Limited",
+   "Classic Partners LLP - Chartered Accountant Koramangala Bengaluru",
+   "Cognex - Bengaluru",
+   "FTX India Private Limited",
+   "Fastootech IT Solutions Pvt Ltd",
+   "Gibraltar India Solutions LLP",
+   "Iafiralc Software Solutions Private Limited",
+   "Jabroyd India Private Limited",
+   "Leads and Feeds LLP",
+   "Moniepoint Technologies India Private Limited",
+   "Neos Kosmos Technologies Private Limited",
+   "Octa Byte AI Private Limited",
+   "Omaza Innovations LLP",
+   "RevConsole Private Limited",
+   "SKIMBOX",
+   "Turing Global India Private Limited",
+   "WSpacesAI Labs Private Limited",
+   "Websenor Private Limited",
+   "ZILLOUT SOCIAL PRIVATE LIMITED"
+  ]
+ },
+ {
+  "building": "WeWork Prestige Tech Park - Coworking & Office Space in Marathahalli, Bangalore",
+  "address": "Office space rental agency \ue934 4th Floor, JUPITER BLOCK, PRESTIGE TECH PARK",
+  "lat": "12.9422267",
+  "lng": "77.6946788",
+  "known": [
+   "7DXPERTS India Private Limited",
+   "Altair Engineering India (Marathahalli)",
+   "Chargebee",
+   "Codilar Technologies Pvt Ltd",
+   "ExpressGrowth Commerce LLP",
+   "Siemens Industries Software",
+   "Space Machines Company Pvt Ltd",
+   "Straiker AI LLP",
+   "Syntiant India Business Services Pvt Ltd",
+   "UNO MINDA Global Centre"
+  ]
+ },
+ {
+  "building": "WeWork Princeville - Coworking & Office Space in EGL, Bangalore",
+  "address": "\ue934 Princeville, Ground floor, off Intermediate Ring Road",
+  "lat": "12.9494402",
+  "lng": "77.6432575",
+  "known": [
+   "ARKA ECO SOLUTIONS LLP",
+   "Uniqode"
+  ]
+ },
+ {
+  "building": "WeWork Roshni Tech Hub \u2013 Coworking & Office Space in Marathahalli, Bangalore",
+  "address": "\uf54a Ground floor, PFS Club House, Roshni Tech Hub, Marathahalli Main Rd",
+  "lat": "12.9643714",
+  "lng": "77.7022987",
+  "known": [
+   "Infotact Solutions",
+   "Sunfra Technologies",
+   "Vonage Business Communications Private Limited",
+   "Weaver AI Solutions Private Limited"
+  ]
+ },
+ {
+  "building": "WeWork Sunriver - Coworking & Office Space in EGL, Bangalore",
+  "address": "\uf54a Survey Nos. 10/2A 10/2B 3rd floor, Sunriver, off Intermediate Ring Road",
+  "lat": "12.9512044",
+  "lng": "77.6409874",
+  "known": [
+   "Atlassian India LLP",
+   "Autodesk India Private Limited",
+   "DarkRelay Security Labs",
+   "Elastic Technologies (India) Private Limited",
+   "Leviton",
+   "Squarepoint Technologies India Private Limited"
+  ]
+ },
+ {
+  "building": "Workafella Koramangala - Coworking space in Bangalore",
+  "address": "ZED PINNACLE, No 77/A",
+  "lat": "12.9324987",
+  "lng": "77.6140386",
+  "known": [
+   "Key Dynamics Solutions Private Limited",
+   "OPG Group of Industries",
+   "Ploceus Software Private Limited",
+   "Rabtul Pvt Ltd",
+   "Saasify Solutions Private Limited - Bengaluru",
+   "Vobiz",
+   "Wisoftdigi Services Private Limited (Wisoft Solutions)"
+  ]
+ },
+ {
+  "building": "Workshaala Vista",
+  "address": "\uf54a N R Tower, 2nd Floor, 17th Cross Road, 19th Main Rd",
+  "lat": "12.9123098",
+  "lng": "77.6444406",
+  "known": [
+   "ASPL Info Services Private Limited",
+   "AnyMind Group (Bangalore)",
+   "Bohni AI",
+   "Catnip Infotech Private Limited",
+   "CresTech Software Systems Pvt. Ltd.",
+   "Enstrapp",
+   "Foxgeek Technologies Pvt Ltd",
+   "INSPIRE AI",
+   "Investorsync",
+   "Lab0",
+   "MIPL Solutions Private Limited",
+   "Moback Technologies India Private Ltd.",
+   "ORA Realty",
+   "OneON Automations",
+   "Orlithic",
+   "PARKSMEN SERVICES PRIVATE LIMITED",
+   "Prachar Craft - Digital Marketing Agency",
+   "Sai Reniit Group",
+   "Satyaapan Hyperlocal Services Pvt. Ltd.",
+   "SpeQue POS",
+   "Spydra",
+   "VRUSHIKA ENTERPRISES",
+   "iValue InfoSolutions Ltd.",
+   "oKaL",
+   "sharp"
+  ]
+ },
+ {
+  "building": "cowork jayanagar",
+  "address": "2nd Floor, Suraj center, 235/12, 27th Cross",
+  "lat": "12.9307574",
+  "lng": "77.5772555",
+  "known": [
+   "Hemount Infrastructure Solutions Private Limited (HISPL)",
+   "RUNZZIT TECHNOLOGIES PRIVATE LIMITED"
+  ]
+ }
+]

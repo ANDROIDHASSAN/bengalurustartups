@@ -1,0 +1,163 @@
+[
+ {
+  "building": "Enzyme SJR I Park- Coworking Office space in Whitefield",
+  "address": "\ue934 SJR I PARK, Rd Number 9",
+  "lat": "12.9809745",
+  "lng": "77.7262588",
+  "known": [
+   "Angad Corporate India",
+   "CynLr - Cybernetics H.I.V.E",
+   "EFI Inkjet India Private Limited",
+   "Embitel Technologies - A CARIAD Group Company",
+   "IHS Markit",
+   "LanceSoft India Private Limited",
+   "Ntt Data India Enterprise Application Services Private Limited",
+   "Perficient, Bangalore",
+   "Streamvector Technology",
+   "Summit IT Solutions",
+   "Symphony EYC India",
+   "Tokentech Research and Development India Private Limited",
+   "Vidal Healthcare Services"
+  ]
+ },
+ {
+  "building": "GoodWorks Cowork - Co-Working Space | Managed Office | Day Pass in Whitefield",
+  "address": "\ue934 3rd Floor, Akshay Tech Park, Plot No. 72 & 73",
+  "lat": "12.9797667",
+  "lng": "77.7244885",
+  "known": [
+   "Ardemas Technologies Private Limited",
+   "Baisco Private Limited",
+   "BiipByte Technologies Pvt Ltd",
+   "Cyfer Code Private Limited",
+   "Fast Code AI Pvt Ltd",
+   "Futurehook",
+   "GoodWorkLabs",
+   "Greylabs Software Solutions Pvt. Ltd",
+   "IVTREE",
+   "Innominds Software Pvt. Ltd.",
+   "Khanal Foods - Corporate Office",
+   "MindsClik Digital Solutions Private Limited",
+   "Mirafra Technology Private Limited",
+   "PMR Deeptech India Private Limited",
+   "Scoopz Entertainment Private Limited"
+  ]
+ },
+ {
+  "building": "Incuspaze Qube",
+  "address": "Survey No.133/2, Outer Ring Rd, behind Embassy Tech Village",
+  "lat": "12.9302591",
+  "lng": "77.6956665",
+  "known": [
+   "Brainbox Innovation Services Pvt Ltd",
+   "EffyKlean Industries",
+   "RiReTech",
+   "Smart Space Qube",
+   "Spirent Communications (India) Private Limited",
+   "Sustainability Economics"
+  ]
+ },
+ {
+  "building": "Incuspaze Tech Park",
+  "address": "\ue934 4, Rd Number 2",
+  "lat": "12.9757265",
+  "lng": "77.7257576",
+  "known": [
+   "AMD India Private Limited",
+   "Amantya technologies",
+   "SemiCore Technologies Pvt. Ltd. - Engineering Services"
+  ]
+ },
+ {
+  "building": "IndiQube AMR, Tower 2",
+  "address": "\ue934 AMR Tech Park Internal Rd",
+  "lat": "12.898567",
+  "lng": "77.630548",
+  "known": [
+   "Attra Infotech Private Limited",
+   "IDC Centre for Consultancy and Research",
+   "Sagility India Private Limited",
+   "Side Bangalore",
+   "The Einfach Group",
+   "Tijori Financial Services",
+   "USEReady Technology Private Limited"
+  ]
+ },
+ {
+  "building": "IndiQube AMR, Tower 3(A&B)",
+  "address": "\ue934 4, AMR Tech Park Internal Rd",
+  "lat": "12.8986933",
+  "lng": "77.6309929",
+  "known": [
+   "42Gears Mobility Systems",
+   "Absolute No Cut Off Projects Private Limited",
+   "Extreme Networks",
+   "Gorkha Aachar",
+   "Navi MF Sponsor Private Limited",
+   "QNAP Corporation (INDIA) Pvt. Ltd.",
+   "Side Bangalore",
+   "USEReady Technology Private Limited"
+  ]
+ },
+ {
+  "building": "IndiQube Aerial",
+  "address": "\ue934 Silicon Terraces, 30/1, Hosur Rd",
+  "lat": "12.9378432",
+  "lng": "77.6108358",
+  "known": [
+   "KARIX MOBILE PRIVATE LIMITED",
+   "Kune Tech",
+   "Mensa Brand Technologies Private Limited",
+   "Voicemind Communications"
+  ]
+ },
+ {
+  "building": "IndiQube Alpha",
+  "address": "\ue934 Marathahalli Panathur Junction, Plot No.19/4 27, Outer Ring Rd",
+  "lat": "12.939411",
+  "lng": "77.6956204",
+  "known": [
+   "Asper.AI Technologies Private Limited",
+   "Cachematrix Integrations Private Limited",
+   "CertoMeter",
+   "Globiva services private limited",
+   "MITS Edge",
+   "Object Technology Solutions India Pvt Ltd (OTSI)",
+   "PhaseZero India LLP",
+   "Truckbook Technologies Private Limited",
+   "URBANGO TECH LLP"
+  ]
+ },
+ {
+  "building": "IndiQube Amber",
+  "address": "\ue934 Maruthi Infotech Center, 100 Feet Rd",
+  "lat": "12.9519482",
+  "lng": "77.6405106",
+  "known": [
+   "Allscripts (Veradigm) India",
+   "Centillion Digital Solutions Private Limited",
+   "Delightful Gourmet Private Limited",
+   "Exotel Techcom Private Limited",
+   "Graphy Labs Private Limited",
+   "Hitachi Rail STS India Private Limited",
+   "Incassable Technologies Private Limited",
+   "Ono Labs Private Limited",
+   "Sorting Hat Technologies Private Limited (Unacademy)",
+   "Techstars",
+   "Viprov Technology pvt Ltd"
+  ]
+ },
+ {
+  "building": "IndiQube Arcade",
+  "address": "\ue934 Tower-C, SUBRAMANYA ARCADE, 12, Bannerghatta Rd",
+  "lat": "12.9245077",
+  "lng": "77.6012327",
+  "known": [
+   "Acumera Rigel India Private Limited",
+   "IBM India Private Limited",
+   "INGERSOLL - RAND (INDIA) LIMITED",
+   "MAPSystems",
+   "Tricord Business Group India Private Limited"
+  ]
+ }
+]

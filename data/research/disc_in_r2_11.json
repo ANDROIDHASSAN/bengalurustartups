@@ -1,0 +1,154 @@
+[
+ {
+  "building": "Regus - Bangalore, The Estate",
+  "address": "Office space rental agency \ue934 8th Floor, The Estate, Dickenson Rd",
+  "lat": "12.9744",
+  "lng": "77.6147",
+  "known": [
+   "Arthya Tech Solutions",
+   "EDS Technologies Private Limited",
+   "GeanX Group",
+   "Holostik Holograms, Labels, Packaging and Supply Chain Solutions",
+   "NeSL",
+   "Neeraali Digital",
+   "PLANKTON(INDIA) HEALTHCARE",
+   "Ranal Software Technologies Pvt. Ltd.",
+   "Redwoods Projects Private Limited",
+   "Signature Homes",
+   "TechnePlus Software India Private Limited",
+   "Vion Infotech"
+  ]
+ },
+ {
+  "building": "Regus Global Tech Park",
+  "address": "Office space rental agency First Floor, Regus office Global Tech Park, Global Tech Park, 11, O Shaughnessy Rd",
+  "lat": "12.9622737",
+  "lng": "77.5996976",
+  "known": [
+   "Aerocraft",
+   "BCIM ENGINEERING PRIVATE LIMITED",
+   "Cloudtail India Private Limited",
+   "Delcam Software Pvt. Ltd.",
+   "Global Tech Park",
+   "HiveMinds Innovative Market Solutions Pvt Ltd",
+   "MULTIVERSIFY Private Limited",
+   "Rockwell Automation India Pvt. Ltd."
+  ]
+ },
+ {
+  "building": "Regus Sai Arcade",
+  "address": "No reviewsOffice space rental agency Sai Arcade, Service Rd",
+  "lat": "12.9302402",
+  "lng": "77.6842195",
+  "known": [
+   "Electronic Signature Solution - emSigner",
+   "Infomerica"
+  ]
+ },
+ {
+  "building": "SYNERGE CO-WORKING SPACE HSR",
+  "address": "10, 14th Main Rd",
+  "lat": "12.9174394",
+  "lng": "77.638033",
+  "known": [
+   "2gethr @ HSR",
+   "Alaan (Bangalore)",
+   "InnoVirtuMastery Solutions Private Limited",
+   "Inteli Pro Private Limited",
+   "Nebulon Paints India Private Limited",
+   "Simplotel",
+   "Skalix Ai Tech Private Limited",
+   "Talentworks Consulting and Internet Services Private Limited",
+   "Tallect (India Development Center)",
+   "eLitmus Evaluation Private Limited"
+  ]
+ },
+ {
+  "building": "Share Space - Coworking Space in Whitefield",
+  "address": "88, Borewell Rd",
+  "lat": "12.9682137",
+  "lng": "77.7479284",
+  "known": [
+   "Apothera Laboratories (OPC) Pvt. Ltd",
+   "Axcess Tech Systems India Private Limited",
+   "Bazarone (India) Private Limited",
+   "Multiapps Technologies Pvt LTd",
+   "Retigence Technologies Pvt Ltd",
+   "Terrafem Group Llp",
+   "VQUALITY LLP",
+   "Yadot Music Technologies"
+  ]
+ },
+ {
+  "building": "Simpliwork",
+  "address": "Community center XMVV+VFX Coffee Brewery - Brigade Metropolis \u20b9200\u2013400",
+  "lat": "12.9947363",
+  "lng": "77.6937394",
+  "known": [
+   "Nextiva International India Private Limited (Simplify360)",
+   "Route Mobile Limited Bangalore - RouteLab"
+  ]
+ },
+ {
+  "building": "Smart Space - JP Tech Park Whitefield",
+  "address": "JP Tech Park",
+  "lat": "12.9774408",
+  "lng": "77.7288916",
+  "known": [
+   "Deutsch India Power Connectors Pvt. Ltd.",
+   "PrismScale Private Limited",
+   "Spotworks - AI powered Facility management Software Company India"
+  ]
+ },
+ {
+  "building": "Smartworks DSR Techno Cube",
+  "address": "\ue934 639/645/1, BBMP Katha No, Village, Varthur Main Rd, next to SKR Kalyan Mantapa",
+  "lat": "12.9554699",
+  "lng": "77.7161888",
+  "known": [
+   "Affirm Data Services Private Limited",
+   "Ascorb Technologies Private Limited",
+   "Aura interiors LLP",
+   "Celona Networks Private Limited",
+   "CloudifyOps Pvt Ltd",
+   "Fresenius Digital Technology India Private Limited",
+   "TTK Services Private Limited",
+   "Techfino Capital Private Limited",
+   "Teleperformance"
+  ]
+ },
+ {
+  "building": "Smartworks Global Tech Park Koramangala",
+  "address": "9 / 7, Hosur Main Road",
+  "lat": "12.937641",
+  "lng": "77.6065042",
+  "known": [
+   "Denave India Pvt. Ltd.",
+   "FirstApex Insurance Systems",
+   "Lemnisk",
+   "Orange Business Services India Technology Pvt Ltd (Orange S.A.)",
+   "Regeneron India Private Limited",
+   "Total eBiz Solutions Pvt Ltd",
+   "Trimodal Softech",
+   "Wise Engage Projects Private Limited"
+  ]
+ },
+ {
+  "building": "Smartworks Global Technology Park",
+  "address": "\ue934 Tower D, Tower C, &, Outer Ring Rd",
+  "lat": "12.9248626",
+  "lng": "77.6831918",
+  "known": [
+   "Bazaarvoice Technology India Private Limited",
+   "FP Tech Science Private Limited",
+   "Impact Analytics",
+   "Input Zero Technologies Pvt Ltd",
+   "Ping Identity India Private Limited",
+   "SentinelOne Cybersecurity India Private Limited",
+   "Taylor & Francis Technology Services LLP",
+   "Trimodal Softech Solutions Private Limited",
+   "Vela Technologies India",
+   "Versa Networks India Private Limited"
+  ]
+ }
+]
